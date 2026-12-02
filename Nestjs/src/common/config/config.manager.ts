@@ -1,10 +1,6 @@
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { ConfigKey, configMinimalKeys } from '@common/config/enum';
-import { Person } from 'model/person.entity';
-import { Car } from 'model/car.entity';
 import { Token, Credential } from 'security/model/entity/index';
-import { Member, MemberPlan, MemberSubscription } from 'member/model/entity';
-import { Dvd } from 'dvd/model/entity';
 import { Address } from '@common/model';
 
 require('dotenv').config();
@@ -25,7 +21,7 @@ class ConfigManager {
       username: this.getValue(ConfigKey.DB_USER),
       password: this.getValue(ConfigKey.DB_PASSWORD),
       database: this.getValue(ConfigKey.DB_DATABASE),
-      entities: [Person, Car, Token, Credential, Member, MemberPlan, MemberSubscription, Address, Dvd],
+      entities: [Token, Credential, Address],
       synchronize: this.getValue(ConfigKey.DB_SYNC) === 'true',
     };
   }

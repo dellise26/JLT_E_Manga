@@ -3,9 +3,6 @@ export enum AppNode {
   PUBLIC = 'account',
   REDIRECT_TO_PUBLIC = AppNode.PUBLIC,
   REDIRECT_TO_AUTHENTICATED = AppNode.AUTHENTICATED,
-  MEMBER = 'member',
-  DVD = 'dvd',
-  DETAIL = 'detail/:id',
   SIGN_IN = 'signin',
   FALL_BACK = '**'
 }

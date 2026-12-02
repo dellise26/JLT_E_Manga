@@ -24,7 +24,6 @@
       "@security": ["src/app/security/index.ts"],
       "@dashboard/*": ["src/app/dashboard/*"],
       "@dashboard": ["src/app/dashboard/index.ts"],
-      "@member-feature": ["src/app/dashboard/feature/member/index.ts"],
       "@api": ["src/app/shared/api/index.ts"],
       "@env": ["src/environments/index.ts"]
     }

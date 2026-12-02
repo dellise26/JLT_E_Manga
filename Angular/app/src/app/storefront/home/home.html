@@ -1,0 +1,82 @@
+<header class="topbar">
+  <div class="page-width topbar-inner">
+    <a class="brand" routerLink="/" aria-label="JLT E-Manga, accueil">
+      <span class="brand-mark" aria-hidden="true">JLT</span>
+      <span>E-MANGA</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a class="section-link" href="#a-la-une">À la une</a>
+      <a class="section-link" href="#meilleures-ventes">Meilleures ventes</a>
+      <a class="account" routerLink="/account">Mon compte <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-width">
+  <section id="a-la-une" aria-label="À la une" aria-roledescription="carrousel">
+    <h1>Mangas <span>&amp;</span> goodies</h1>
+    <div class="hero" [attr.data-color]="slide().product.color">
+      <div class="hero-inner" aria-live="polite">
+        <div class="hero-copy">
+          <span class="label">{{ slide().product.category }} à la une</span>
+          <h2>{{ slide().title }}</h2>
+          <p>{{ slide().description }}</p>
+          <a class="hero-link" href="#meilleures-ventes">Voir la sélection <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art">
+          <img
+            [attr.data-category]="slide().product.category"
+            [src]="'assets/storefront/' + slide().product.image"
+            [alt]="slide().product.name + ' · ' + slide().product.detail"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+      <div class="carousel-controls" aria-label="Commandes du carrousel">
+        <button type="button" class="arrow" (click)="changeSlide(-1)" aria-label="Diapositive précédente">←</button>
+        @for (item of featured; track item.product.name; let index = $index) {
+          <button
+            type="button"
+            class="dot"
+            [attr.aria-label]="'Afficher ' + item.product.name"
+            [attr.aria-pressed]="index === slideIndex()"
+            (click)="slideIndex.set(index)"
+          ></button>
+        }
+        <button type="button" class="arrow" (click)="changeSlide(1)" aria-label="Diapositive suivante">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="meilleures-ventes" class="bestsellers" aria-labelledby="bestsellers-title">
+    <div class="section-header">
+      <div>
+        <h2 id="bestsellers-title">Meilleures ventes</h2>
+        <p>Sélection de démonstration</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer la sélection">
+        @for (filter of filters; track filter) {
+          <button
+            type="button"
+            [attr.aria-pressed]="filter === currentFilter()"
+            (click)="currentFilter.set(filter)"
+          >{{ filter === 'Tous' ? filter : filter + 's' }}</button>
+        }
+      </div>
+    </div>
+    <ul class="product-list">
+      @for (product of products(); track product.name) {
+        <li class="product">
+          <div class="product-art" [attr.data-color]="product.color">
+            <img [src]="'assets/storefront/' + product.image" alt="" loading="lazy">
+          </div>
+          <div class="product-copy">
+            <span>{{ product.category }}</span>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.detail }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+</main>
