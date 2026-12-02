@@ -1,1 +1,0 @@
-export * from './page/member-detail-page';

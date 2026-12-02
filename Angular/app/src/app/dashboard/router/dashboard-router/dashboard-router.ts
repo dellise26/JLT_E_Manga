@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import { AppNode, AppRoutes } from '@shared/routes/enum';
+import { AppNode } from '@shared/routes/enum';
 import { AuthService } from '@security/service';
 
 @Component({
@@ -14,7 +14,6 @@ import { AuthService } from '@security/service';
 export class DashboardRouterComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-  routes = AppRoutes;
   currentUser = this.authService.currentUser$;
 
   ngOnInit(): void {

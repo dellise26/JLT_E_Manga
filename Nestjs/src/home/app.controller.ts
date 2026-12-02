@@ -1,19 +1,14 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
-import { TestException } from 'home/app.exception';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AppControllerHelloWorld } from 'home/app.swagger';
-import { Public } from '@common/config';
+import { Public } from '../common/config/metadata/public.metadata';
 
-@ApiTags('Route de base')
-@Controller()
+@ApiTags('État du service')
+@Controller('health')
 export class AppController {
-  constructor(private readonly appService: AppService) {}
-
   @Public()
-  @ApiOperation(AppControllerHelloWorld)
+  @ApiOperation({ summary: "Vérifier que l’API répond" })
   @Get()
-  getHello(): string {
-    throw new TestException();
+  getHealth(): { status: 'ok' } {
+    return { status: 'ok' };
   }
 }

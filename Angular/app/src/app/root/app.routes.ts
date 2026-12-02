@@ -6,7 +6,7 @@ import { AppNode } from '@shared/routes/enum';
 export const routes: Routes = [
   { 
     path: '', 
-    redirectTo: AppNode.PUBLIC, 
+    loadComponent: () => import('../storefront/home/home').then(m => m.HomeComponent),
     pathMatch: 'full' 
   },
   {
