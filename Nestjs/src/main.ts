@@ -18,7 +18,10 @@ const bootstrap = async () => {
     }),
   );
   app.useGlobalInterceptors(new ApiInterceptor());
-  await app.listen(parseInt(configManager.getValue(ConfigKey.APP_PORT), 10));
+  await app.listen(
+  parseInt(configManager.getValue(ConfigKey.APP_PORT), 10),
+  '127.0.0.1',
+);
 };
 
 bootstrap().then(() => {
