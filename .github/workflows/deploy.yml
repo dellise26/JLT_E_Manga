@@ -1,0 +1,47 @@
+name: Déployer JLT
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jlt-deploiement
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mettre à jour le VPS
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/jlt-key"
+          hosts="$RUNNER_TEMP/jlt-known-hosts"
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > "$key"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$hosts"
+
+          ssh -T -i "$key" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$hosts" jlt@57.131.139.186 'bash -se' <<'DEPLOY'
+          . "$HOME/.nvm/nvm.sh"
+          nvm use 22
+
+          cd /srv/jlt/repo
+          git pull --ff-only origin main
+
+          (cd Angular/app && npm ci && npm run build)
+          (cd Nestjs && npm ci && npm test -- --runInBand && npm run test:e2e -- --runInBand && npm run build)
+
+          cp -a Angular/app/dist/app/browser/. /var/www/jlt/
+          sudo -n /usr/bin/systemctl restart jlt-api.service
+
+          curl -fsS --retry 5 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:2023/api/health
+          DEPLOY
