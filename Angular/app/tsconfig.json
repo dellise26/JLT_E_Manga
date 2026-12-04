@@ -13,19 +13,17 @@
     "importHelpers": true,
     "target": "ES2022",
     "module": "preserve",
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "paths": {
-      "@shared/*": ["src/app/shared/*"],
-      "@shared": ["src/app/shared/index.ts"],
-      "@root/*": ["src/app/root/*"],
-      "@root": ["src/app/root/index.ts"],
-      "@security/*": ["src/app/security/*"],
-      "@security": ["src/app/security/index.ts"],
-      "@dashboard/*": ["src/app/dashboard/*"],
-      "@dashboard": ["src/app/dashboard/index.ts"],
-      "@api": ["src/app/shared/api/index.ts"],
-      "@env": ["src/environments/index.ts"]
+      "@shared/*": ["./src/app/shared/*"],
+      "@shared": ["./src/app/shared/index.ts"],
+      "@root/*": ["./src/app/root/*"],
+      "@root": ["./src/app/root/index.ts"],
+      "@security/*": ["./src/app/security/*"],
+      "@security": ["./src/app/security/index.ts"],
+      "@dashboard/*": ["./src/app/dashboard/*"],
+      "@dashboard": ["./src/app/dashboard/index.ts"],
+      "@api": ["./src/app/shared/api/index.ts"],
+      "@env": ["./src/environments/index.ts"]
     }
   },
   "angularCompilerOptions": {

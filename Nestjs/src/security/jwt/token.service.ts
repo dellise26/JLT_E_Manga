@@ -6,7 +6,7 @@ import { JwtService } from '@nestjs/jwt';
 import { configManager } from '@common/config';
 import { ConfigKey } from '@common/config/enum';
 import { Builder } from 'builder-pattern';
-import { TokenExpiredException, TokenGenerationException } from 'security/security.exception';
+import { TokenExpiredException, TokenGenerationException } from '../security.exception';
 
 type SessionTokens = Pick<Token, 'token' | 'refreshToken'>;
 
