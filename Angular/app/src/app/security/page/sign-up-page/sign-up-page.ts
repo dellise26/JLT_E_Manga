@@ -40,9 +40,7 @@ export class SignUpPageComponent {
     }
     this.signUpFailed.set(false);
     const payload: SignUpPayload = {
-      ...this.formGroup.value,
-      googleHash: '',
-      facebookHash: ''
+      ...this.formGroup.value
     } as SignUpPayload;
     this.authService.signUp(payload).subscribe((res) => {
       if (res.result) {

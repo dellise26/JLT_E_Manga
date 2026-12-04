@@ -12,7 +12,6 @@ export enum ConfigKey {
   JWT_REFRESH_TOKEN_EXPIRE_IN = 'JWT_REFRESH_TOKEN_EXPIRE_IN',
   APP_PORT = 'APP_PORT',
   APP_BASE_URL = 'APP_BASE_URL',
-  APP_MODE = 'APP_MODE',
 }
 
 export const configMinimalKeys: ConfigKey[] = Object.keys(

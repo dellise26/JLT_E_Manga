@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Delete,
+  ForbiddenException,
   Get,
   Param,
   Post,
@@ -45,7 +46,8 @@ export class SecurityController {
 
   @Get('me')
   public me(@User() user: Credential) {
-    return user;
+    const { credential_id, username, mail, isAdmin, active, created, updated } = user;
+    return { credential_id, username, mail, isAdmin, active, created, updated };
   }
 
   @Post('logout')
@@ -54,7 +56,11 @@ export class SecurityController {
   }
 
   @Delete('delete/:id')
-  public delete(@Param('id') id: string) {
+  public delete(@Param('id') id: string, @User() user: Credential) {
+    if (user.credential_id !== id && !user.isAdmin) {
+      throw new ForbiddenException();
+    }
+
     return this.service.delete(id);
   }
 }

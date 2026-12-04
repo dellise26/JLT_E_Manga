@@ -40,10 +40,7 @@ export class SignInPageComponent {
     }
     this.loginFailed.set(false);
     const payload: SignInPayload = {
-      ...this.formGroup.value,
-      socialLogin: false,
-      googleHash: '',
-      facebookHash: ''
+      ...this.formGroup.value
     } as SignInPayload;
     this.authService.signIn(payload).subscribe((res) => {
       if (res.result) {

@@ -1,23 +1,19 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class SignInPayload {
   @ApiProperty()
+  @IsString()
   @IsNotEmpty()
   username: string;
 
   @ApiProperty()
+  @IsString()
   @IsNotEmpty()
   password: string;
 
-  @ApiProperty()
+  @ApiPropertyOptional({ description: "Champ réservé à la future intégration Google." })
   @IsOptional()
-  googleHash: string;
-
-  @ApiProperty()
-  @IsOptional()
-  facebookHash: string;
-
-  @ApiProperty()
-  socialLogin: boolean;
+  @IsString()
+  googleHash?: string;
 }
