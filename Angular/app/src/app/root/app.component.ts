@@ -12,7 +12,6 @@ import { Language } from '@shared/core/enum';
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
-  title = 'app';
   translate = inject(TranslateService);
 
   ngOnInit(): void {

@@ -1,4 +1,4 @@
-import {Column, CreateDateColumn, Entity, PrimaryColumn, PrimaryGeneratedColumn} from 'typeorm'; 
+import {Column, CreateDateColumn, Entity, PrimaryColumn} from 'typeorm';
 import { ulid } from 'ulid';
  
  
@@ -11,11 +11,9 @@ export class Credential  {
     @Column({nullable: true}) 
     password: string; 
     @Column({nullable: false, unique: true}) 
-    mail: string; 
-    @Column({nullable: true, unique: false}) 
-    facebookHash: string; 
-    @Column({nullable: true, unique: false}) 
-    googleHash: string; 
+    mail: string;
+    @Column({ type: 'varchar', nullable: true })
+    googleHash: string | null;
     @Column({default:false}) 
     isAdmin:boolean; 
     @Column({default: true}) 

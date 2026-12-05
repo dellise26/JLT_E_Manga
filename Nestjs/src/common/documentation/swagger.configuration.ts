@@ -6,12 +6,12 @@ class SwaggerConfiguration {
 
   config(app: INestApplication<any>) {
     const config = new DocumentBuilder()
-      .setTitle('NestJS API')
-      .setDescription('NestJS swagger document')
+      .setTitle('API JLT E-Manga')
+      .setDescription('API de la boutique Junior – Le Terrible')
       .setVersion('1.0')
       .addBearerAuth(
         {
-          description: `Please enter token`,
+          description: `Jeton de connexion JLT`,
           name: 'Authorization',
           bearerFormat: 'Bearer',
           scheme: 'Bearer',

@@ -1,6 +1,6 @@
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { ConfigKey, configMinimalKeys } from '@common/config/enum';
-import { Token, Credential } from 'security/model/entity/index';
+import { Token, Credential } from '../../security/model/entity';
 import { Address } from '@common/model';
 
 require('dotenv').config();

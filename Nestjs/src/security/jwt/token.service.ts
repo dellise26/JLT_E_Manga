@@ -6,7 +6,9 @@ import { JwtService } from '@nestjs/jwt';
 import { configManager } from '@common/config';
 import { ConfigKey } from '@common/config/enum';
 import { Builder } from 'builder-pattern';
-import { TokenExpiredException, TokenGenerationException } from 'security/security.exception';
+import { TokenExpiredException, TokenGenerationException } from '../security.exception';
+
+type SessionTokens = Pick<Token, 'token' | 'refreshToken'>;
 
 @Injectable()
 export class TokenService {
@@ -16,7 +18,7 @@ export class TokenService {
         @InjectRepository(Credential) private readonly credentialRepository: Repository<Credential>,
         private jwtService: JwtService) { }
 
-    async getTokens(credential: Credential): Promise<Token> {
+    async getTokens(credential: Credential): Promise<SessionTokens> {
         try {
             await this.repository.delete({ credential });
             const payload = { sub: credential.credential_id };
@@ -36,8 +38,7 @@ export class TokenService {
                     .build(),
                 ['credential']
             )
-            const result = await this.repository.findOneBy({ token: token });
-            return result!;
+            return { token, refreshToken };
         } catch (e) {
             this.logger.error(e.message);
             throw new TokenGenerationException();
@@ -48,7 +49,7 @@ export class TokenService {
         await this.repository.delete({ credential });
     }
 
-    async refresh(payload: RefreshTokenPayload): Promise<Token> {
+    async refresh(payload: RefreshTokenPayload): Promise<SessionTokens> {
         try {
             const id = this.jwtService.verify(payload.refresh, {
                 secret:
