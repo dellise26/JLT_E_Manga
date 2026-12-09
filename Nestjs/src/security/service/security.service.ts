@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Credential, RefreshTokenPayload, SignInPayload, SignupPayload } from '../model';
+import { Credential, RefreshTokenDto, SignInDto, SignUpDto } from '../model';
 import { TokenService } from '../jwt/token.service';
 import {
   UserNotFoundException,
@@ -28,7 +28,7 @@ export class SecurityService {
     return credential;
   }
 
-  async signIn(payload: SignInPayload, isAdmin: boolean) {
+  async signIn(payload: SignInDto, isAdmin: boolean) {
     const credential = await this.repository.findOneBy({ username: payload.username, isAdmin });
     if (!credential?.password || !(await comparePassword(payload.password, credential.password))) {
       throw new UserNotFoundException();
@@ -37,7 +37,7 @@ export class SecurityService {
     return this.tokenService.getTokens(credential);
   }
 
-  async signup(payload: SignupPayload) {
+  async signup(payload: SignUpDto) {
     const existing = await this.repository.findOneBy({ username: payload.username });
     if (existing) {
       throw new UserAlreadyExistException();
@@ -55,7 +55,7 @@ export class SecurityService {
     }
   }
 
-  async refresh(payload: RefreshTokenPayload) {
+  async refresh(payload: RefreshTokenDto) {
     return this.tokenService.refresh(payload);
   }
 

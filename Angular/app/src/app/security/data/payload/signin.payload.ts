@@ -1,7 +1,0 @@
-import { Payload } from '@shared/core/model/types';
-
-export interface SignInPayload extends Payload {
-  username: string;
-  password: string;
-  googleHash?: string;
-}

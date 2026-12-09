@@ -8,7 +8,7 @@ import { FormError } from '@shared/ui/form/type';
 import { handleFormError } from '@shared/ui/form/helper';
 import { AppRoutes } from '@shared/routes/enum';
 import { AuthService } from '../../service/auth.service';
-import { SignInPayload } from '../../data/payload/signin.payload';
+import { SignInDto } from '../../data/dto/signin.dto';
 
 @Component({
   selector: 'app-sign-in-page',
@@ -39,9 +39,9 @@ export class SignInPageComponent {
       return;
     }
     this.loginFailed.set(false);
-    const payload: SignInPayload = {
+    const payload: SignInDto = {
       ...this.formGroup.value
-    } as SignInPayload;
+    } as SignInDto;
     this.authService.signIn(payload).subscribe((res) => {
       if (res.result) {
         this.router.navigate([AppRoutes.AUTHENTICATED]);
