@@ -4,8 +4,8 @@ import { ApiService } from '@shared/api/service/api.service';
 import { TokenService } from '@shared/api/service/token.service';
 import { ApiResponse } from '@shared/core/model/types';
 import { ApiURI } from '@shared/api/enum';
-import { SignInPayload } from '../data/payload/signin.payload';
-import { SignUpPayload } from '../data/payload/signup.payload';
+import { SignInDto } from '../data/dto/signin.dto';
+import { SignUpDto } from '../data/dto/signup.dto';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -14,7 +14,7 @@ export class AuthService {
 
   currentUser$: WritableSignal<any> = signal(null);
 
-  signIn(payload: SignInPayload): Observable<ApiResponse> {
+  signIn(payload: SignInDto): Observable<ApiResponse> {
     return this.api.post(ApiURI.SIGN_IN, payload).pipe(
       tap((res: ApiResponse) => {
         if (res.result) {
@@ -24,7 +24,7 @@ export class AuthService {
     );
   }
 
-  signUp(payload: SignUpPayload): Observable<ApiResponse> {
+  signUp(payload: SignUpDto): Observable<ApiResponse> {
     return this.api.post(ApiURI.SIGN_UP, payload).pipe(
       tap((res: ApiResponse) => {
         if (res.result) {

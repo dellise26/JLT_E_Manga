@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Credential, RefreshTokenPayload, Token } from '../model';
+import { Credential, RefreshTokenDto, Token } from '../model';
 import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
 import { configManager } from '@common/config';
@@ -49,7 +49,7 @@ export class TokenService {
         await this.repository.delete({ credential });
     }
 
-    async refresh(payload: RefreshTokenPayload): Promise<SessionTokens> {
+    async refresh(payload: RefreshTokenDto): Promise<SessionTokens> {
         try {
             const id = this.jwtService.verify(payload.refresh, {
                 secret:

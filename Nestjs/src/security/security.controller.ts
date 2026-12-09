@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { SecurityService } from './service/security.service';
-import { RefreshTokenPayload, SignInPayload, SignupPayload } from './model';
+import { RefreshTokenDto, SignInDto, SignUpDto } from './model';
 import { Public } from '@common/config';
 import { User } from '@common/config';
 import { Credential } from './model';
@@ -22,25 +22,25 @@ export class SecurityController {
 
   @Public()
   @Post('signin')
-  public signIn(@Body() payload: SignInPayload) {
+  public signIn(@Body() payload: SignInDto) {
     return this.service.signIn(payload, false);
   }
 
   @Public()
   @Post('admin-signin')
-  public adminSignIn(@Body() payload: SignInPayload) {
+  public adminSignIn(@Body() payload: SignInDto) {
     return this.service.signIn(payload, true);
   }
 
   @Public()
   @Post('signup')
-  public signUp(@Body() payload: SignupPayload) {
+  public signUp(@Body() payload: SignUpDto) {
     return this.service.signup(payload);
   }
 
   @Public()
   @Post('refresh')
-  public refresh(@Body() payload: RefreshTokenPayload) {
+  public refresh(@Body() payload: RefreshTokenDto) {
     return this.service.refresh(payload);
   }
 

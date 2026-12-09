@@ -5,7 +5,6 @@ import { RouterModule } from '@angular/router';
   selector: 'app-security-fall-back-page',
   standalone: true,
   imports: [RouterModule],
-  templateUrl: './security-fall-back-page.html',
-  styleUrl: './security-fall-back-page.scss'
+  templateUrl: './security-fall-back-page.html'
 })
 export class SecurityFallBackPageComponent {}

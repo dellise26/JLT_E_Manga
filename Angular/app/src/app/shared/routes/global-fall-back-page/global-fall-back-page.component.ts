@@ -5,7 +5,6 @@ import { RouterModule } from '@angular/router';
   selector: 'app-global-fall-back-page',
   standalone: true,
   imports: [RouterModule],
-  templateUrl: './global-fall-back-page.component.html',
-  styleUrl: './global-fall-back-page.component.scss'
+  templateUrl: './global-fall-back-page.component.html'
 })
 export class GlobalFallBackPageComponent {}

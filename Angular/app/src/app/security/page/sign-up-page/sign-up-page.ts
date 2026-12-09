@@ -8,7 +8,7 @@ import { FormError } from '@shared/ui/form/type';
 import { handleFormError } from '@shared/ui/form/helper';
 import { AppRoutes } from '@shared/routes/enum';
 import { AuthService } from '../../service/auth.service';
-import { SignUpPayload } from '../../data/payload/signup.payload';
+import { SignUpDto } from '../../data/dto/signup.dto';
 
 @Component({
   selector: 'app-sign-up-page',
@@ -39,9 +39,9 @@ export class SignUpPageComponent {
       return;
     }
     this.signUpFailed.set(false);
-    const payload: SignUpPayload = {
+    const payload: SignUpDto = {
       ...this.formGroup.value
-    } as SignUpPayload;
+    } as SignUpDto;
     this.authService.signUp(payload).subscribe((res) => {
       if (res.result) {
         this.router.navigate([AppRoutes.AUTHENTICATED]);

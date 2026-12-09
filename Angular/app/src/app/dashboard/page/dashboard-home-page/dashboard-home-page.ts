@@ -5,7 +5,6 @@ import { CommonModule } from '@angular/common';
   selector: 'app-dashboard-home-page',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './dashboard-home-page.html',
-  styleUrl: './dashboard-home-page.scss'
+  templateUrl: './dashboard-home-page.html'
 })
 export class DashboardHomePageComponent {}
