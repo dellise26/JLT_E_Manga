@@ -1,6 +1,9 @@
 export interface SignUpDto {
-  username: string;
+  nom: string;
+  prenom: string;
+  email: string;
   password: string;
-  mail: string;
-  googleHash?: string;
+  adresse?: string;
+  code_postal?: string;
+  ville?: string;
 }

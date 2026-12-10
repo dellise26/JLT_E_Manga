@@ -1,6 +1,7 @@
-<div class="input">
-  <input class="floating-input" [type]="type" placeholder=" " (focus)="inputFocus=true"
-         (blur)="inputFocus=false" [formControl]="control" autocomplete="new-password">
-  <label class="floating-label"
-         [class.fixed-label]="inputFocus || control.value.length > 0">{{label}}</label>
+<div class="input" [class.invalid]="control.invalid && control.dirty">
+  <input class="floating-input" [id]="inputId" [type]="type" placeholder=" " (focus)="inputFocus=true"
+         (blur)="inputFocus=false" [formControl]="control" [attr.autocomplete]="autocomplete"
+         [attr.aria-invalid]="control.invalid && control.dirty">
+  <label class="floating-label" [for]="inputId"
+         [class.fixed-label]="inputFocus || control.value?.length > 0">{{label}}</label>
 </div>

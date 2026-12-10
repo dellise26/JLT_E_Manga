@@ -30,14 +30,17 @@ export const HttpInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next: 
       .pipe(catchError((err: HttpErrorResponse) => handleError(err, req, next, tokenService, router, api)));
   }
   // We need to redirect because don't have access (no token)
-  return redirectToPublic(router);
+  return redirectToPublic(router, tokenService);
 };
 
 // function for navigate to public part ... this is called many time in the flow
-const redirectToPublic: (router: Router) => Observable<any> = (router: Router) => {
-  router.navigate([AppNode.REDIRECT_TO_PUBLIC]).then();
-  return EMPTY;
-};
+// The session is cleared first, otherwise the guards would bounce between /account and /dashboard
+const redirectToPublic: (router: Router, tokenService: TokenService) => Observable<any> =
+  (router: Router, tokenService: TokenService) => {
+    tokenService.setToken({ token: '', refreshToken: '', isEmpty: true });
+    router.navigate([AppNode.REDIRECT_TO_PUBLIC]).then();
+    return EMPTY;
+  };
 
 // function for set Token in header... we call it twice in the http interceptor flow
 const setTokenInHeader: AddTokenHeaderFn = (req: HttpRequest<any>, token: string): HttpRequest<any> => {
@@ -65,11 +68,11 @@ const handleError: HttpInterceptorHandlerFn = (err: HttpErrorResponse, req: Http
               );
             }
             // Redirect because the refresh token is expired too
-            return redirectToPublic(router);
+            return redirectToPublic(router, tokenService);
           }));
     }
     // Redirect because the refresh token is not exist
-    return redirectToPublic(router);
+    return redirectToPublic(router, tokenService);
   }
   // Here we can show something to client? Maybe a toaster or ....
   return handleCommonError(err);

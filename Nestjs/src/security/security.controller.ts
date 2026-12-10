@@ -12,7 +12,7 @@ import { SecurityService } from './service/security.service';
 import { RefreshTokenDto, SignInDto, SignUpDto } from './model';
 import { Public } from '@common/config';
 import { User } from '@common/config';
-import { Credential } from './model';
+import { Utilisateur, UtilisateurRole } from './model';
 
 @ApiBearerAuth('access-token')
 @ApiTags('Account')
@@ -45,19 +45,19 @@ export class SecurityController {
   }
 
   @Get('me')
-  public me(@User() user: Credential) {
-    const { credential_id, username, mail, isAdmin, active, created, updated } = user;
-    return { credential_id, username, mail, isAdmin, active, created, updated };
+  public me(@User() user: Utilisateur) {
+    const { id_utilisateur, nom, prenom, email, role, adresse, code_postal, ville, actif, date_inscription } = user;
+    return { id_utilisateur, nom, prenom, email, role, adresse, code_postal, ville, actif, date_inscription };
   }
 
   @Post('logout')
-  public logout(@User() user: Credential) {
+  public logout(@User() user: Utilisateur) {
     return this.service.logout(user);
   }
 
   @Delete('delete/:id')
-  public delete(@Param('id') id: string, @User() user: Credential) {
-    if (user.credential_id !== id && !user.isAdmin) {
+  public delete(@Param('id') id: string, @User() user: Utilisateur) {
+    if (user.id_utilisateur !== id && user.role !== UtilisateurRole.ADMINISTRATEUR) {
       throw new ForbiddenException();
     }
 

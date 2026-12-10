@@ -1,35 +1,55 @@
 .input {
   position: relative;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .floating-input {
   width: 100%;
-  padding: 12px 4px;
-  border: none;
-  border-bottom: 2px solid #ccc;
-  font-size: 16px;
-  background: transparent;
+  min-height: 54px;
+  padding: 22px 14px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
   outline: none;
-  transition: var(--transition-smooth);
+  transition: box-shadow 0.15s, transform 0.15s;
 }
 
 .floating-input:focus {
-  border-bottom-color: var(--theme-primary);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
 }
 
 .floating-label {
   position: absolute;
-  top: 12px;
-  left: 4px;
-  color: #999;
-  font-size: 16px;
+  top: 16px;
+  left: 16px;
+  color: #6b6880;
+  font-size: 1rem;
+  font-weight: 600;
   pointer-events: none;
-  transition: var(--transition-smooth);
+  transition: all 0.15s ease;
 }
 
 .fixed-label {
-  top: -10px;
-  font-size: 12px;
-  color: var(--theme-primary);
+  top: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--violet);
+}
+
+.input:focus-within .floating-label {
+  transform: translate(-2px, -2px);
+}
+
+.invalid .floating-input {
+  border-color: #c4314b;
+}
+
+.invalid .fixed-label {
+  color: #c4314b;
 }

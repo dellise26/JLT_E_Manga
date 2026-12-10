@@ -10,8 +10,12 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   styleUrl: './floating-label-input.scss'
 })
 export class FloatingLabelInputComponent {
+  private static nextId = 0;
+
   @Input({ required: true }) label!: string;
   @Input({ required: true }) control!: FormControl<any>;
   @Input() type: string = 'text';
+  @Input() autocomplete: string = 'off';
+  readonly inputId = `floating-input-${FloatingLabelInputComponent.nextId++}`;
   inputFocus: boolean = false;
 }
