@@ -5,6 +5,8 @@ import {
   RefreshTokenDto,
   SignInDto,
   SignUpDto,
+  UpdateAddressDto,
+  UpdatePasswordDto,
   Utilisateur,
   UtilisateurRole,
 } from '../model';
@@ -14,6 +16,7 @@ import {
   UserAlreadyExistException,
   SignupException,
   CredentialDeleteException,
+  InvalidPasswordException,
 } from '../security.exception';
 import { encryptPassword, comparePassword } from '../utils/password.decoder';
 
@@ -94,6 +97,34 @@ export class SecurityService {
 
   async logout(utilisateur: Utilisateur): Promise<void> {
     await this.tokenService.deleteFor(utilisateur);
+  }
+
+  async updateAddress(
+    utilisateur: Utilisateur,
+    payload: UpdateAddressDto,
+  ): Promise<Utilisateur> {
+    utilisateur.adresse = emptyToNull(payload.adresse);
+    utilisateur.code_postal = emptyToNull(payload.code_postal);
+    utilisateur.ville = emptyToNull(payload.ville);
+    return this.repository.save(utilisateur);
+  }
+
+  async updatePassword(
+    utilisateur: Utilisateur,
+    payload: UpdatePasswordDto,
+  ): Promise<void> {
+    const passwordOk =
+      !!utilisateur.mot_de_passe_hash &&
+      (await comparePassword(
+        payload.currentPassword,
+        utilisateur.mot_de_passe_hash,
+      ));
+    if (!passwordOk) {
+      throw new InvalidPasswordException();
+    }
+
+    utilisateur.mot_de_passe_hash = await encryptPassword(payload.newPassword);
+    await this.repository.save(utilisateur);
   }
 
   async delete(id: string): Promise<void> {

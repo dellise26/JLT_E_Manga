@@ -1,6 +1,7 @@
-<app-site-header>
-  <a class="nav-link" routerLink="/">Boutique</a>
-  <button type="button" class="logout-btn" (click)="logout()">Déconnexion</button>
+<app-site-header [showAccount]="false">
+  <a class="section-link" routerLink="/" fragment="a-la-une">À la une</a>
+  <a class="section-link" routerLink="/" fragment="meilleures-ventes">Meilleures ventes</a>
+  <button header-after type="button" class="logout-btn" (click)="logout()">Déconnexion</button>
 </app-site-header>
 
 <main class="page-width">
