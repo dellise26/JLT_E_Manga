@@ -1,13 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
-import { AppNode } from '@shared/routes/enum';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { SiteHeaderComponent } from '@shared/ui/header';
 import { AuthService } from '@security/service';
 
 @Component({
   selector: 'app-dashboard-router',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterLink, RouterOutlet, SiteHeaderComponent],
   templateUrl: './dashboard-router.html',
   styleUrl: './dashboard-router.scss'
 })
@@ -17,10 +16,12 @@ export class DashboardRouterComponent implements OnInit {
   currentUser = this.authService.currentUser$;
 
   ngOnInit(): void {
-    this.authService.me().subscribe();
+    if (!this.currentUser()) {
+      this.authService.me().subscribe();
+    }
   }
 
   logout(): void {
-    this.authService.logout().subscribe(() => this.router.navigate([AppNode.REDIRECT_TO_PUBLIC]));
+    this.authService.logout().subscribe(() => this.router.navigate(['/']));
   }
 }

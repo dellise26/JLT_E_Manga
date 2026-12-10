@@ -1,1 +1,45 @@
-<h1>Mon compte</h1>
+<section class="account-card">
+  @if (user(); as u) {
+    <div class="card-header">
+      <div>
+        <span class="label">Mon compte</span>
+        <h1>Bonjour {{ u.prenom }} <span>!</span></h1>
+      </div>
+      <span class="role-badge">{{ u.role === 'administrateur' ? 'Administrateur' : 'Client' }}</span>
+    </div>
+
+    <dl class="info-grid">
+      <div class="info-item">
+        <dt>Nom complet</dt>
+        <dd>{{ u.prenom }} {{ u.nom }}</dd>
+      </div>
+      <div class="info-item">
+        <dt>Adresse e-mail</dt>
+        <dd>{{ u.email }}</dd>
+      </div>
+      <div class="info-item">
+        <dt>Adresse de livraison</dt>
+        <dd>
+          @if (u.adresse || u.code_postal || u.ville) {
+            {{ u.adresse }}
+            @if (u.adresse && (u.code_postal || u.ville)) { , }
+            {{ u.code_postal }} {{ u.ville }}
+          } @else {
+            <span class="muted">Non renseignée</span>
+          }
+        </dd>
+      </div>
+      <div class="info-item">
+        <dt>Membre depuis</dt>
+        <dd>{{ u.date_inscription | date:'dd/MM/yyyy' }}</dd>
+      </div>
+    </dl>
+
+    <div class="actions">
+      <a class="btn-secondary" routerLink="/">← Retour à la boutique</a>
+      <button type="button" class="btn-danger" (click)="logout()">Se déconnecter</button>
+    </div>
+  } @else {
+    <p class="loading">Chargement de ton compte…</p>
+  }
+</section>

@@ -1,18 +1,18 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class SignInDto {
   @ApiProperty()
-  @IsString()
-  @IsNotEmpty()
-  username: string;
+  @IsEmail()
+  @MaxLength(255)
+  email: string;
 
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
   password: string;
 
-  @ApiPropertyOptional({ description: "Champ réservé à la future intégration Google." })
+  @ApiPropertyOptional({ description: 'Champ réservé à la future intégration Google.' })
   @IsOptional()
   @IsString()
   googleHash?: string;

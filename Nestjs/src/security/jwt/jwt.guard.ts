@@ -11,7 +11,7 @@ import { Reflector } from '@nestjs/core';
 import { isNil } from 'lodash';
 import { IS_PUBLIC_KEY } from '@common/config';
 import { SecurityService } from '../service/security.service';
-import { Credential } from '../model';
+import { Utilisateur } from '../model';
 import {
   NoTokenFoundedException,
   TokenExpiredException,
@@ -46,7 +46,7 @@ export class JwtGuard implements CanActivate {
           request.headers['authorization'].replace('Bearer ', ''),
         ).sub;
         return from(this.securityService.detail(id)).pipe(
-          map((user: Credential) => {
+          map((user: Utilisateur) => {
             request.user = user;
             return true;
           }),

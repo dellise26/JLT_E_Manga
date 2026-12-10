@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { SiteHeaderComponent } from '@shared/ui/header';
 
 type Category = 'Manga' | 'Goodie';
 type Filter = 'Tous' | Category;
@@ -35,7 +35,7 @@ const luffy: Product = {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [SiteHeaderComponent],
   templateUrl: './home.html',
   styleUrls: ['./home.scss', './home-selection.scss'],
 })

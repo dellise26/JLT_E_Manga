@@ -9,6 +9,12 @@ body {
 
   --transition-smooth: all ease .3s;
 
+  // Palette de la boutique (page d'accueil, connexion, compte)
+  --ink: #19172a;
+  --paper: #f7f5ff;
+  --accent: #d7fb63;
+  --violet: #613bd2;
+
   margin: 0;
   font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--theme-black);

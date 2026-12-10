@@ -1,11 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Credential, RefreshTokenDto, Token } from '../model';
 import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
 import { configManager } from '@common/config';
 import { ConfigKey } from '@common/config/enum';
-import { Builder } from 'builder-pattern';
+import { RefreshTokenDto, Token, Utilisateur } from '../model';
 import { TokenExpiredException, TokenGenerationException } from '../security.exception';
 
 type SessionTokens = Pick<Token, 'token' | 'refreshToken'>;
@@ -15,13 +14,12 @@ export class TokenService {
     private readonly logger = new Logger(TokenService.name);
 
     constructor(@InjectRepository(Token) private readonly repository: Repository<Token>,
-        @InjectRepository(Credential) private readonly credentialRepository: Repository<Credential>,
         private jwtService: JwtService) { }
 
-    async getTokens(credential: Credential): Promise<SessionTokens> {
+    async getTokens(utilisateur: Utilisateur): Promise<SessionTokens> {
         try {
-            await this.repository.delete({ credential });
-            const payload = { sub: credential.credential_id };
+            await this.deleteFor(utilisateur);
+            const payload = { sub: utilisateur.id_utilisateur };
             const token = await this.jwtService.signAsync(payload, {
                 secret: configManager.getValue(ConfigKey.JWT_TOKEN_SECRET),
                 expiresIn: configManager.getValue(ConfigKey.JWT_TOKEN_EXPIRE_IN) as any
@@ -30,14 +28,7 @@ export class TokenService {
                 secret: configManager.getValue(ConfigKey.JWT_REFRESH_TOKEN_SECRET),
                 expiresIn: configManager.getValue(ConfigKey.JWT_REFRESH_TOKEN_EXPIRE_IN) as any
             });
-            await this.repository.upsert(
-                Builder<Token>()
-                    .token(token)
-                    .refreshToken(refreshToken)
-                    .credential(credential)
-                    .build(),
-                ['credential']
-            )
+            await this.repository.save(this.repository.create({ token, refreshToken, utilisateur }));
             return { token, refreshToken };
         } catch (e) {
             this.logger.error(e.message);
@@ -45,21 +36,27 @@ export class TokenService {
         }
     }
 
-    async deleteFor(credential: Credential): Promise<void> {
-        await this.repository.delete({ credential });
+    async deleteFor(utilisateur: Utilisateur): Promise<void> {
+        await this.repository.delete({ utilisateur: { id_utilisateur: utilisateur.id_utilisateur } });
     }
 
     async refresh(payload: RefreshTokenDto): Promise<SessionTokens> {
+        let stored: Token | null;
         try {
             const id = this.jwtService.verify(payload.refresh, {
-                secret:
-                    configManager.getValue(ConfigKey.JWT_REFRESH_TOKEN_SECRET)
+                secret: configManager.getValue(ConfigKey.JWT_REFRESH_TOKEN_SECRET)
             }).sub;
-            const credential = await this.credentialRepository.findOneBy({ credential_id: id });
-            return await this.getTokens(credential!);
+            // Le refresh token doit être celui de la session en cours (invalidé par logout)
+            stored = await this.repository.findOne({
+                where: { refreshToken: payload.refresh, utilisateur: { id_utilisateur: id } },
+            });
         } catch (e) {
             this.logger.error(e.message);
             throw new TokenExpiredException();
         }
+        if (!stored || !stored.utilisateur?.actif) {
+            throw new TokenExpiredException();
+        }
+        return this.getTokens(stored.utilisateur);
     }
 }

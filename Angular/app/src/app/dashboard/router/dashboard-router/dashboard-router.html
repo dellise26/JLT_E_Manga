@@ -1,8 +1,8 @@
-<ul>
-  <li><a routerLink="/">Boutique</a></li>
-  <li class="logout"><button type="button" (click)="logout()">Déconnexion</button></li>
-</ul>
-<p *ngIf="currentUser()">Connecté : {{currentUser().username}}</p>
-<div class="content">
+<app-site-header>
+  <a class="nav-link" routerLink="/">Boutique</a>
+  <button type="button" class="logout-btn" (click)="logout()">Déconnexion</button>
+</app-site-header>
+
+<main class="page-width">
   <router-outlet></router-outlet>
-</div>
+</main>

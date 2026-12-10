@@ -14,51 +14,13 @@
   margin-inline: auto;
 }
 
-.topbar {
-  background: var(--ink);
-  color: white;
-}
-
-.topbar-inner,
-nav,
-.brand,
-.account {
-  display: flex;
-  align-items: center;
-}
-
-.topbar-inner {
-  min-height: 74px;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-nav {
-  gap: clamp(16px, 3vw, 36px);
-}
-
 a {
   color: inherit;
   text-decoration: none;
 }
 
-.brand {
-  gap: 10px;
-  flex-shrink: 0;
-  font-weight: 900;
-  letter-spacing: 0.02em;
-}
-
-.brand-mark {
-  display: inline-block;
-  padding: 5px 8px;
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--ink);
-  transform: rotate(-6deg);
-}
-
-nav a {
+// Liens projetés dans <app-site-header>
+.section-link {
   font-size: 0.9rem;
   font-weight: 700;
 }
@@ -66,19 +28,6 @@ nav a {
 .section-link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-.account {
-  gap: 8px;
-  min-height: 44px;
-  padding-inline: 12px;
-  border: 1px solid #a9a2c3;
-  border-radius: 6px;
-}
-
-.account:hover {
-  background: white;
-  color: var(--ink);
 }
 
 main {
