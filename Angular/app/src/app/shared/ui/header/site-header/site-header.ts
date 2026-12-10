@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TokenService } from '@shared/api/service/token.service';
 import { AuthService } from '@security/service/auth.service';
@@ -14,13 +14,14 @@ export class SiteHeaderComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly tokenService = inject(TokenService);
 
+  readonly showAccount = input<boolean>(true);
   readonly isLoggedIn = computed(() => !this.tokenService.token$().isEmpty);
   readonly displayName = computed(() => this.authService.currentUser$()?.prenom || 'Mon compte');
   readonly initial = computed(() => this.authService.currentUser$()?.prenom?.charAt(0).toUpperCase() || '★');
 
   ngOnInit(): void {
     // On récupère le prénom une seule fois, si on est connecté et qu'on ne l'a pas encore
-    if (this.isLoggedIn() && !this.authService.currentUser$()) {
+    if (this.showAccount() && this.isLoggedIn() && !this.authService.currentUser$()) {
       this.authService.me().subscribe();
     }
   }

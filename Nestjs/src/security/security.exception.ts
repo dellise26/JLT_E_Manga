@@ -40,3 +40,9 @@ export class TokenGenerationException extends ApiException {
         super(ApiCodeResponse.TOKEN_GEN_ERROR, 500);
     }
 }
+
+export class InvalidPasswordException extends ApiException {
+    constructor() {
+        super(ApiCodeResponse.INVALID_PASSWORD, 200);
+    }
+}
