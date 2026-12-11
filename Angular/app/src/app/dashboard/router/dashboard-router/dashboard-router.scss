@@ -11,46 +11,31 @@
   padding-block: 34px 72px;
 }
 
-<<<<<<< HEAD
-=======
-.section-link {
-  color: inherit;
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.section-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.account-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
 }
 
 .logout-btn {
   min-height: 44px;
   padding-inline: 12px;
-  border: 1px solid #a9a2c3;
+  border: 1px solid var(--accent);
   border-radius: 6px;
   background: transparent;
-  color: white;
+  color: var(--accent-hover);
   font: inherit;
-  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
 }
 
 .logout-btn:hover {
-  background: white;
-  color: var(--ink);
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
->>>>>>> b6f275175c74026f9ad530b8cf2c1f56fafd79f6
 @media (max-width: 680px) {
   .page-width {
     width: calc(100% - 32px);
-  }
-
-  .section-link {
-    display: none;
   }
 }

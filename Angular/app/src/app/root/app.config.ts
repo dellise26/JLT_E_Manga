@@ -8,18 +8,10 @@ import { HttpInterceptor } from '@api';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-<<<<<<< HEAD
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({
       anchorScrolling: 'enabled',
       scrollPositionRestoration: 'enabled',
     })),
-=======
-    provideRouter(
-      routes,
-      withComponentInputBinding(),
-      withInMemoryScrolling({ anchorScrolling: 'enabled' })
-    ),
->>>>>>> b6f275175c74026f9ad530b8cf2c1f56fafd79f6
     provideHttpClient(
       withInterceptors([HttpInterceptor])
     ),

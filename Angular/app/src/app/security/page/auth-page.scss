@@ -23,21 +23,9 @@ a {
   color: inherit;
 }
 
-<<<<<<< HEAD
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-=======
-.section-link {
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.section-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
->>>>>>> b6f275175c74026f9ad530b8cf2c1f56fafd79f6
 }
 
 .auth-panel {
@@ -190,12 +178,6 @@ form {
 
   form {
     max-width: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .section-link {
-    display: none;
   }
 }
 
