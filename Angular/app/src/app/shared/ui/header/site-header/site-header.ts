@@ -1,28 +1,25 @@
-import { Component, OnInit, computed, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TokenService } from '@shared/api/service/token.service';
-import { AuthService } from '@security/service/auth.service';
+<header class="topbar">
+  <div class="page-width topbar-inner">
+    <a class="brand" routerLink="/" aria-label="JLT MANGA, accueil">
+      <span class="brand-mark" aria-hidden="true">JLT</span>
+      <span>MANGA</span>
+    </a>
 
-@Component({
-  selector: 'app-site-header',
-  standalone: true,
-  imports: [RouterLink],
-  templateUrl: './site-header.html',
-  styleUrl: './site-header.scss'
-})
-export class SiteHeaderComponent implements OnInit {
-  private readonly authService = inject(AuthService);
-  private readonly tokenService = inject(TokenService);
+    <nav aria-label="Navigation principale">
+      <a [routerLink]="routes.CATALOGUE">Catalogue</a>
+      <a [routerLink]="routes.A_PARAITRE">À paraître</a>
+      <a [routerLink]="routes.COFFRETS">Coffrets</a>
+    </nav>
 
-  readonly showAccount = input<boolean>(true);
-  readonly isLoggedIn = computed(() => !this.tokenService.token$().isEmpty);
-  readonly displayName = computed(() => this.authService.currentUser$()?.prenom || 'Mon compte');
-  readonly initial = computed(() => this.authService.currentUser$()?.prenom?.charAt(0).toUpperCase() || '★');
-
-  ngOnInit(): void {
-    // On récupère le prénom une seule fois, si on est connecté et qu'on ne l'a pas encore
-    if (this.showAccount() && this.isLoggedIn() && !this.authService.currentUser$()) {
-      this.authService.me().subscribe();
-    }
-  }
-}
+    <div class="user-area">
+      @if (isLoggedIn()) {
+        <a class="account" [routerLink]="routes.AUTHENTICATED" [attr.aria-label]="'Mon compte (' + displayName() + ')'">
+          <span class="avatar" aria-hidden="true">{{ initial() }}</span>
+          <span class="account-name">{{ displayName() }}</span>
+        </a>
+      } @else {
+        <a class="account" [routerLink]="routes.PUBLIC">Se connecter <span aria-hidden="true">→</span></a>
+      }
+    </div>
+  </div>
+</header>

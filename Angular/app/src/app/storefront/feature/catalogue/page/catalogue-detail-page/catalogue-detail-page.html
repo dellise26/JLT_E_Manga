@@ -1,0 +1,63 @@
+<main class="page-width">
+  <nav class="back-nav" aria-label="Retour">
+    <a [routerLink]="routes.CATALOGUE"><span aria-hidden="true">←</span> Retour au catalogue</a>
+  </nav>
+
+  @if (product(); as item) {
+    <article class="product-detail">
+      <div class="product-visual">
+        <img [src]="'/assets/storefront/' + item.image" [alt]="item.name">
+      </div>
+
+      <div class="product-content">
+        <h1>{{ item.name }}</h1>
+        @if (item.author) {
+          <p class="product-author">{{ item.author }}</p>
+        }
+        <p class="product-price">{{ price.format(item.price) }} <span>TTC</span></p>
+        <p class="product-availability" [class.sold-out]="!item.inStock">
+          {{ item.inStock ? 'En stock' : 'En rupture' }}
+        </p>
+
+        <div class="product-actions">
+          <div class="quantity" role="group" aria-labelledby="quantity-label">
+            <span id="quantity-label">Quantité</span>
+            <div class="quantity-stepper">
+              <button type="button" aria-label="Diminuer la quantité" [disabled]="!item.inStock || quantity() <= 1"
+                (click)="changeQuantity(-1)">−</button>
+              <output aria-labelledby="quantity-label">{{ quantity() }}</output>
+              <button type="button" aria-label="Augmenter la quantité" [disabled]="!item.inStock"
+                (click)="changeQuantity(1)">+</button>
+            </div>
+          </div>
+          <button type="button" class="add-to-cart" disabled>Ajouter au panier</button>
+        </div>
+
+        <section class="description" aria-labelledby="description-heading">
+          <h2 id="description-heading">Description</h2>
+          <p>{{ item.description }}</p>
+        </section>
+
+        <section aria-labelledby="product-information">
+          <h2 id="product-information">Informations</h2>
+          <dl>
+            @if (item.publisher) {
+              <div><dt>Éditeur</dt><dd>{{ item.publisher }}</dd></div>
+            }
+            @if (item.volume !== undefined) {
+              <div><dt>Tome</dt><dd>{{ item.volume }}</dd></div>
+            }
+            @if (item.isbn) {
+              <div><dt>ISBN</dt><dd>{{ item.isbn }}</dd></div>
+            } @else {
+              <div><dt>Catégorie</dt><dd>{{ item.category }}</dd></div>
+            }
+          </dl>
+        </section>
+      </div>
+    </article>
+  } @else {
+    <h1>Article introuvable</h1>
+    <p>Cette fiche n’est pas disponible dans le catalogue.</p>
+  }
+</main>

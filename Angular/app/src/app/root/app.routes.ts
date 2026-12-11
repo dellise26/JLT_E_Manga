@@ -10,6 +10,34 @@ export const routes: Routes = [
     pathMatch: 'full' 
   },
   {
+    path: AppNode.CATALOGUE,
+    loadChildren: () => import('../storefront/feature/catalogue/catalogue.routes').then(r => r.catalogueRoutes),
+  },
+  {
+    path: AppNode.A_PARAITRE,
+    title: 'À paraître',
+    data: { page: 'upcoming' },
+    loadComponent: () => import('../storefront/information/information').then(m => m.StorefrontInformationComponent),
+  },
+  {
+    path: AppNode.COFFRETS,
+    title: 'Coffrets',
+    data: { page: 'gifts' },
+    loadComponent: () => import('../storefront/information/information').then(m => m.StorefrontInformationComponent),
+  },
+  {
+    path: AppNode.CONTACT,
+    title: 'Contact',
+    data: { page: 'contact' },
+    loadComponent: () => import('../storefront/information/information').then(m => m.StorefrontInformationComponent),
+  },
+  {
+    path: AppNode.CGV,
+    title: 'Conditions générales de vente',
+    data: { page: 'terms' },
+    loadComponent: () => import('../storefront/information/information').then(m => m.StorefrontInformationComponent),
+  },
+  {
     path: AppNode.PUBLIC,
     canActivate: [SecurityGuard(AppNode.REDIRECT_TO_AUTHENTICATED)],
     loadChildren: () =>

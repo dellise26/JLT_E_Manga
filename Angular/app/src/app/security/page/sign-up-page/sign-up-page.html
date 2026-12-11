@@ -4,11 +4,10 @@
 </app-site-header>
 
 <main class="page-width">
-  <div class="auth-panel" data-color="mint">
+  <div class="auth-panel">
     <section class="auth-form-side">
-      <span class="label">Nouveau compte</span>
-      <h1>Rejoins l'équipage <span>!</span></h1>
-      <p class="intro">Crée ton compte en quelques secondes pour commander tes mangas et goodies.</p>
+      <h1>Créer un compte</h1>
+      <p class="intro">Renseigne ton nom, ton e-mail et choisis un mot de passe.</p>
 
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" novalidate>
         <div class="row">
@@ -24,15 +23,17 @@
         <app-floating-label-input [label]="'Confirmer le mot de passe'" [control]="get('confirmPassword')"
                                   [type]="'password'" [autocomplete]="'new-password'"></app-floating-label-input>
 
-        <p class="fieldset-title">Adresse de livraison (facultatif)</p>
-        <app-floating-label-input [label]="'Adresse'" [control]="get('adresse')"
-                                  [autocomplete]="'street-address'"></app-floating-label-input>
-        <div class="row postal">
-          <app-floating-label-input [label]="'Code postal'" [control]="get('code_postal')"
-                                    [autocomplete]="'postal-code'"></app-floating-label-input>
-          <app-floating-label-input [label]="'Ville'" [control]="get('ville')"
-                                    [autocomplete]="'address-level2'"></app-floating-label-input>
-        </div>
+        <fieldset class="address-fields">
+          <legend>Adresse de livraison <span>(facultative)</span></legend>
+          <app-floating-label-input [label]="'Adresse'" [control]="get('adresse')"
+                                    [autocomplete]="'street-address'"></app-floating-label-input>
+          <div class="row postal">
+            <app-floating-label-input [label]="'Code postal'" [control]="get('code_postal')"
+                                      [autocomplete]="'postal-code'"></app-floating-label-input>
+            <app-floating-label-input [label]="'Ville'" [control]="get('ville')"
+                                      [autocomplete]="'address-level2'"></app-floating-label-input>
+          </div>
+        </fieldset>
 
         @if (visibleErrors().length > 0) {
           <div class="form-errors" role="alert">
@@ -62,8 +63,7 @@
     </section>
 
     <aside class="auth-art" aria-hidden="true">
-      <span class="bubble">Bienvenue à bord !</span>
-      <img src="assets/storefront/naruto.jpg" alt="">
+      <img src="/assets/storefront/naruto.jpg" alt="">
     </aside>
   </div>
 </main>

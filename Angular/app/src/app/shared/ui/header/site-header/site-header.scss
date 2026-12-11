@@ -1,29 +1,32 @@
 :host {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
   display: block;
 }
 
 .page-width {
-  width: min(1200px, calc(100% - 64px));
+  width: min(1296px, calc(100% - 96px));
   margin-inline: auto;
 }
 
 .topbar {
-  background: var(--ink);
-  color: white;
-}
-
-.topbar-inner,
-nav,
-.brand,
-.account {
-  display: flex;
-  align-items: center;
+  border-bottom: 1px solid #e6ded2;
+  background: #faf8f3;
+  color: var(--ink);
 }
 
 .topbar-inner {
-  min-height: 74px;
-  justify-content: space-between;
+  display: grid;
+  min-height: 73px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
   gap: 20px;
+}
+
+nav, .brand, .account {
+  display: flex;
+  align-items: center;
 }
 
 nav {
@@ -35,11 +38,23 @@ a {
   text-decoration: none;
 }
 
+nav a, .account {
+  font-size: .95rem;
+  font-weight: 720;
+  line-height: 1.25;
+}
+
+nav a:hover, .account:hover {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
 .brand {
+  justify-self: start;
   gap: 10px;
-  flex-shrink: 0;
-  font-weight: 900;
-  letter-spacing: 0.02em;
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+  font-weight: 950;
+  letter-spacing: .02em;
 }
 
 .brand-mark {
@@ -47,44 +62,75 @@ a {
   padding: 5px 8px;
   border-radius: 4px;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   transform: rotate(-6deg);
 }
 
-.account {
-  gap: 8px;
-  min-height: 44px;
-  padding-inline: 12px;
-  border: 1px solid #a9a2c3;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  transition: background 0.2s, color 0.2s;
+.user-area {
+  min-width: 0;
+  justify-self: end;
 }
 
-.account:hover {
-  background: white;
-  color: var(--ink);
+.account {
+  min-height: 44px;
+  gap: 8px;
+}
+
+.account-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .avatar {
   display: grid;
   width: 28px;
   height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
   border-radius: 50%;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font-weight: 900;
-  place-items: center;
 }
 
 :focus-visible {
-  outline: 3px solid #6c36df;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 850px) {
+  .page-width {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 640px) {
   .page-width {
     width: calc(100% - 32px);
+  }
+
+  .topbar-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 12px;
+    padding-block: 9px 5px;
+  }
+
+  nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  nav a, .account {
+    min-height: 38px;
+    align-content: center;
+    font-size: .87rem;
+  }
+
+  .user-area {
+    grid-column: 2;
+    grid-row: 1;
   }
 }

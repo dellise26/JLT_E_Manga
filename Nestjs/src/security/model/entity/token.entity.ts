@@ -14,7 +14,7 @@ export class Token {
     refreshToken: string;
 
     @OneToOne(() => Utilisateur, { eager: true, onDelete: 'CASCADE' })
-    @JoinColumn({ name: 'id_utilisateur' })
+    @JoinColumn({ name: 'credential_id' })
     utilisateur: Utilisateur;
 
     @BeforeInsert()

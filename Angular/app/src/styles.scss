@@ -1,3 +1,22 @@
+html {
+  scroll-padding-top: 86px;
+}
+
+app-root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+app-root > router-outlet + :not(footer) {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 105px;
+  }
+}
 body {
   --theme-primary: #3996d2;
   --theme-primary-middle: #63b3e2;
@@ -12,7 +31,9 @@ body {
   // Palette de la boutique (page d'accueil, connexion, compte)
   --ink: #19172a;
   --paper: #f7f5ff;
-  --accent: #d7fb63;
+  --accent: #9f3f50;
+  --accent-hover: #823241;
+  --on-accent: #fff;
   --violet: #613bd2;
 
   margin: 0;

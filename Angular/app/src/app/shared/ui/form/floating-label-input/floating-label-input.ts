@@ -1,11 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-floating-label-input',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './floating-label-input.html',
   styleUrl: './floating-label-input.scss'
 })
@@ -17,5 +16,4 @@ export class FloatingLabelInputComponent {
   @Input() type: string = 'text';
   @Input() autocomplete: string = 'off';
   readonly inputId = `floating-input-${FloatingLabelInputComponent.nextId++}`;
-  inputFocus: boolean = false;
 }

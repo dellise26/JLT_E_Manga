@@ -1,0 +1,74 @@
+<main class="page-width">
+  <header class="catalogue-intro">
+    <h1>Catalogue</h1>
+    <input #search type="search" aria-label="Rechercher par titre ou ISBN"
+      placeholder="Rechercher par titre ou ISBN" [value]="query()" (input)="query.set(search.value)">
+  </header>
+
+  <div class="catalogue-controls">
+    <div class="type-filter" role="group" aria-label="Type d’article">
+      @for (option of types; track option.label) {
+        <button type="button" [attr.aria-pressed]="type() === option.value" (click)="selectType(option.value)">
+          {{ option.label }}
+        </button>
+      }
+    </div>
+
+    <button class="filter-toggle" type="button" [attr.aria-expanded]="filtersOpen()"
+      aria-controls="catalogue-filters" (click)="filtersOpen.set(!filtersOpen())">
+      Filtres
+    </button>
+
+    <div class="filter-fields" id="catalogue-filters" [class.is-open]="filtersOpen()">
+      <label for="catalogue-category">Catégorie</label>
+      <select #categorySelect id="catalogue-category" [value]="category()" (change)="category.set(categorySelect.value)">
+        <option value="">Toutes les catégories</option>
+        @for (name of categories(); track name) {
+          <option [value]="name">{{ name }}</option>
+        }
+      </select>
+
+      <label for="catalogue-availability">Disponibilité</label>
+      <select #availabilitySelect id="catalogue-availability" [value]="availability()"
+        (change)="availability.set(availabilitySelect.value)">
+        <option value="">Toutes les disponibilités</option>
+        <option value="en-stock">En stock</option>
+        <option value="rupture">En rupture</option>
+      </select>
+
+      <label for="catalogue-sort">Trier par</label>
+      <select #sortSelect id="catalogue-sort" [value]="sort()" (change)="sort.set(sortSelect.value)">
+        <option value="pertinence">Pertinence</option>
+        <option value="prix-croissant">Prix croissant</option>
+        <option value="prix-decroissant">Prix décroissant</option>
+        <option value="titre">Titre (A–Z)</option>
+      </select>
+    </div>
+  </div>
+
+  <div aria-live="polite">
+    @if (results().length === 0) {
+      <div class="empty-state">
+        <p>Aucun article ne correspond à ta recherche.</p>
+        <button type="button" (click)="resetFilters()">Réinitialiser les filtres</button>
+      </div>
+    } @else {
+      <ul class="product-grid">
+        @for (product of results(); track product.id) {
+          <li class="product">
+            <a class="product-link" [routerLink]="[product.id]" [attr.aria-label]="product.name">
+              <img class="product-image" [src]="'/assets/storefront/' + product.image" alt="" loading="lazy">
+              <div class="product-info">
+                <h2>{{ product.name }}</h2>
+                <p class="product-price">{{ price.format(product.price) }}</p>
+                <p class="product-availability" [class.sold-out]="!product.inStock">
+                  {{ product.inStock ? 'En stock' : 'En rupture' }}
+                </p>
+              </div>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</main>
