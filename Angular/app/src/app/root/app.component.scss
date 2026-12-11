@@ -1,8 +1,7 @@
 .site-footer {
   padding-block-end: env(safe-area-inset-bottom);
-  border-top: 1px solid #e6ded2;
-  background: #faf8f3;
-  color: var(--ink);
+  background: var(--frame);
+  color: var(--on-frame);
   font-size: .88rem;
 }
 
@@ -38,7 +37,7 @@ a:hover {
 }
 
 a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--on-frame);
   outline-offset: 3px;
 }
 

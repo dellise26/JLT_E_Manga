@@ -27,42 +27,27 @@
     </div>
   </section>
 
-  <section id="meilleures-ventes" class="shelf page-width" aria-labelledby="bestsellers-title">
-    <header class="shelf-header">
-      <h2 id="bestsellers-title">Meilleures ventes</h2>
-    </header>
-    <ul class="shelf-track bestsellers" tabindex="0" aria-labelledby="bestsellers-title">
-      @for (product of bestsellers; track product.id) {
-        <li>
-          <a class="bestseller" [routerLink]="[routes.CATALOGUE, product.id]">
-            <img [src]="'/assets/storefront/' + product.image" alt="" loading="lazy">
-            <div class="product-copy">
-              <h3>{{ product.name }}</h3>
-              <p>{{ price.format(product.price) }}</p>
-            </div>
-          </a>
-        </li>
-      }
-    </ul>
-  </section>
-
-  <section id="derniers-arrivages" class="shelf arrivals-band" aria-labelledby="arrivals-title">
-    <div class="page-width">
-      <header class="shelf-header">
-        <h2 id="arrivals-title">Derniers arrivages</h2>
-      </header>
-      <ul class="shelf-track arrivals" tabindex="0" aria-labelledby="arrivals-title">
-        @for (product of newArrivals; track product.id) {
-          <li>
-            <a [routerLink]="[routes.CATALOGUE, product.id]">
-              <img [src]="'/assets/storefront/' + product.image" alt="" loading="lazy">
-              <h3>{{ product.name }}</h3>
-            </a>
-          </li>
-        }
-      </ul>
-    </div>
-  </section>
+  @for (shelf of shelves; track shelf.id) {
+    <section class="shelf" [class.arrivals-band]="shelf.id === 'derniers-arrivages'"
+      [id]="shelf.id" [attr.aria-labelledby]="shelf.id + '-title'">
+      <div class="page-width">
+        <h2 [id]="shelf.id + '-title'">{{ shelf.title }}</h2>
+        <ul class="shelf-track" tabindex="0" [attr.aria-labelledby]="shelf.id + '-title'">
+          @for (product of shelf.products; track product.id) {
+            <li>
+              <a class="shelf-card" [routerLink]="[routes.CATALOGUE, product.id]">
+                <img [src]="'/assets/storefront/' + product.image" alt="" loading="lazy">
+                <div class="product-copy">
+                  <h3>{{ product.name }}</h3>
+                  <p>{{ price.format(product.price) }}</p>
+                </div>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
 
   <section class="gift" aria-labelledby="gift-title">
     <div class="page-width gift-content">
