@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 
-export class RefreshTokenPayload { 
+export class RefreshTokenDto { 
     @ApiProperty()
     refresh: string;
 }

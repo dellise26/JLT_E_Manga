@@ -1,6 +1,6 @@
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { ConfigKey, configMinimalKeys } from '@common/config/enum';
-import { Token, Credential } from '../../security/model/entity';
+import { Token, Utilisateur } from '../../security/model/entity';
 import { Address } from '@common/model';
 
 require('dotenv').config();
@@ -21,7 +21,9 @@ class ConfigManager {
       username: this.getValue(ConfigKey.DB_USER),
       password: this.getValue(ConfigKey.DB_PASSWORD),
       database: this.getValue(ConfigKey.DB_DATABASE),
-      entities: [Token, Credential, Address],
+      entities: [Token, Utilisateur, Address],
+      // gen_random_uuid() comme dans la table utilisateur (pas besoin de uuid-ossp)
+      uuidExtension: 'pgcrypto',
       synchronize: this.getValue(ConfigKey.DB_SYNC) === 'true',
     };
   }

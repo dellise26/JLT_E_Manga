@@ -1,0 +1,136 @@
+:host {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: block;
+}
+
+.page-width {
+  width: min(1296px, calc(100% - 96px));
+  margin-inline: auto;
+}
+
+.topbar {
+  border-bottom: 1px solid #e6ded2;
+  background: #faf8f3;
+  color: var(--ink);
+}
+
+.topbar-inner {
+  display: grid;
+  min-height: 73px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+nav, .brand, .account {
+  display: flex;
+  align-items: center;
+}
+
+nav {
+  gap: clamp(16px, 3vw, 36px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a, .account {
+  font-size: .95rem;
+  font-weight: 720;
+  line-height: 1.25;
+}
+
+nav a:hover, .account:hover {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.brand {
+  justify-self: start;
+  gap: 10px;
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+  font-weight: 950;
+  letter-spacing: .02em;
+}
+
+.brand-mark {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: rotate(-6deg);
+}
+
+.user-area {
+  min-width: 0;
+  justify-self: end;
+}
+
+.account {
+  min-height: 44px;
+  gap: 8px;
+}
+
+.account-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 900;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .page-width {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-width {
+    width: calc(100% - 32px);
+  }
+
+  .topbar-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 12px;
+    padding-block: 9px 5px;
+  }
+
+  nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  nav a, .account {
+    min-height: 38px;
+    align-content: center;
+    font-size: .87rem;
+  }
+
+  .user-area {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

@@ -1,57 +1,53 @@
-ul {
-  display: flex;
-  gap: 24px;
-  align-items: center;
-  list-style: none;
-  margin: 0;
-  padding: 0 24px;
-  height: var(--var-header-height);
-  background: var(--theme-blue-dark);
+:host {
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
 }
 
-ul a {
-  color: #fff;
+.page-width {
+  width: min(1200px, calc(100% - 64px));
+  margin-inline: auto;
+  padding-block: 34px 72px;
+}
+
+.section-link {
+  color: inherit;
   text-decoration: none;
-  font-weight: 500;
-  transition: var(--transition-smooth);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
-ul a:hover {
-  color: var(--theme-primary-middle);
+.section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.logout {
-  margin-left: auto;
-}
-
-.logout button {
-  background: transparent;
-  border: 1px solid #fff;
-  color: #fff;
-  padding: 6px 14px;
+.logout-btn {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid #a9a2c3;
   border-radius: 6px;
-  font-size: 14px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-smooth);
+  transition: background 0.2s, color 0.2s;
 }
 
-.logout button:hover {
-  background: #fff;
-  color: var(--theme-blue-dark);
+.logout-btn:hover {
+  background: white;
+  color: var(--ink);
 }
 
-p {
-  margin: 0;
-  padding: 12px 24px;
-  background: #fff;
-  border-bottom: 1px solid #e6e9ec;
-  color: var(--theme-blue-dark);
-  font-size: 14px;
-}
+@media (max-width: 680px) {
+  .page-width {
+    width: calc(100% - 32px);
+  }
 
-.content {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 24px;
-  text-align: center;
+  .section-link {
+    display: none;
+  }
 }

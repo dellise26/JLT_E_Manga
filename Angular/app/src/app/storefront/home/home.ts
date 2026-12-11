@@ -1,37 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AppRoutes } from '@shared/routes/enum';
 
-type Category = 'Manga' | 'Goodie';
-type Filter = 'Tous' | Category;
-
-interface Product {
-  name: string;
-  detail: string;
-  category: Category;
-  image: string;
-  color: string;
-}
-
-const onePiece: Product = {
-  name: 'One Piece', detail: 'Tome 1 · Eiichiro Oda', category: 'Manga',
-  image: 'onepiece.jpg', color: 'lemon',
-};
-const jujutsu: Product = {
-  name: 'Jujutsu Kaisen', detail: 'Tome 1 · Gege Akutami', category: 'Manga',
-  image: 'jujutsu.jpg', color: 'lilac',
-};
-const dragonBall: Product = {
-  name: 'Dragon Ball', detail: 'Tome 1 · Akira Toriyama', category: 'Manga',
-  image: 'dragonball.jpg', color: 'peach',
-};
-const naruto: Product = {
-  name: 'Naruto', detail: 'Tome 1 · Masashi Kishimoto', category: 'Manga',
-  image: 'naruto.jpg', color: 'mint',
-};
-const luffy: Product = {
-  name: 'Pop! Monkey D. Luffy', detail: 'Figurine · Funko', category: 'Goodie',
-  image: 'luffy.png', color: 'lilac',
-};
+import { cataloguePrice, dragonBall, jujutsu, luffy, naruto, onePiece } from '../feature/catalogue/model/catalogue-product';
 
 @Component({
   selector: 'app-home',
@@ -40,22 +11,47 @@ const luffy: Product = {
   styleUrls: ['./home.scss', './home-selection.scss'],
 })
 export class HomeComponent {
-  readonly featured = [
-    { product: onePiece, title: 'Cap sur Grand Line', description: 'Embarque avec Luffy dès le premier tome.' },
-    { product: jujutsu, title: 'Place aux exorcistes', description: 'Entre dans l’univers de Yuji et des fléaux.' },
-    { product: luffy, title: 'Luffy quitte les pages', description: 'Le capitaine au chapeau de paille débarque en figurine.' },
-  ];
-  readonly slideIndex = signal(0);
-  readonly slide = computed(() => this.featured[this.slideIndex()]);
-  readonly filters: readonly Filter[] = ['Tous', 'Manga', 'Goodie'];
-  readonly currentFilter = signal<Filter>('Tous');
-  readonly products = computed(() => {
-    const selection = [onePiece, jujutsu, dragonBall, naruto, luffy];
-    const filter = this.currentFilter();
-    return filter === 'Tous' ? selection : selection.filter((product) => product.category === filter);
-  });
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly hero = viewChild.required<ElementRef<HTMLElement>>('hero');
 
-  changeSlide(offset: number): void {
-    this.slideIndex.update((index) => (index + offset + this.featured.length) % this.featured.length);
+  readonly featured = [
+    {
+      title: 'Mangas & goodies',
+      description: 'Les séries à lire et les figurines à collectionner.',
+      link: [AppRoutes.CATALOGUE],
+      products: [onePiece, luffy],
+    },
+    {
+      title: 'Place aux exorcistes',
+      description: 'Entre dans l’univers de Jujutsu Kaisen.',
+      link: [AppRoutes.CATALOGUE, jujutsu.id],
+      products: [jujutsu],
+    },
+    {
+      title: 'Luffy quitte les pages',
+      description: 'Le capitaine au chapeau de paille débarque en figurine.',
+      link: [AppRoutes.CATALOGUE, luffy.id],
+      products: [luffy],
+    },
+  ];
+
+  readonly routes = AppRoutes;
+  readonly price = cataloguePrice;
+  readonly bestsellers = [onePiece, jujutsu, dragonBall, luffy, naruto];
+  readonly newArrivals = [naruto, dragonBall, jujutsu, onePiece];
+  readonly slideIndex = signal(0);
+
+  constructor() {
+    afterNextRender(() => {
+      const carousel = this.hero().nativeElement;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const timer = window.setInterval(() => {
+        if (document.hidden || reducedMotion.matches || carousel.querySelector(':focus-visible')) return;
+
+        this.slideIndex.update((index) => (index + 1) % this.featured.length);
+      }, 5000);
+
+      this.destroyRef.onDestroy(() => window.clearInterval(timer));
+    });
   }
 }

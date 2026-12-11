@@ -6,13 +6,20 @@ import {
   Get,
   Param,
   Post,
+  Put,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { SecurityService } from './service/security.service';
-import { RefreshTokenPayload, SignInPayload, SignupPayload } from './model';
+import {
+  RefreshTokenDto,
+  SignInDto,
+  SignUpDto,
+  UpdateAddressDto,
+  UpdatePasswordDto,
+} from './model';
 import { Public } from '@common/config';
 import { User } from '@common/config';
-import { Credential } from './model';
+import { Utilisateur, UtilisateurRole } from './model';
 
 @ApiBearerAuth('access-token')
 @ApiTags('Account')
@@ -22,42 +29,85 @@ export class SecurityController {
 
   @Public()
   @Post('signin')
-  public signIn(@Body() payload: SignInPayload) {
+  public signIn(@Body() payload: SignInDto) {
     return this.service.signIn(payload, false);
   }
 
   @Public()
   @Post('admin-signin')
-  public adminSignIn(@Body() payload: SignInPayload) {
+  public adminSignIn(@Body() payload: SignInDto) {
     return this.service.signIn(payload, true);
   }
 
   @Public()
   @Post('signup')
-  public signUp(@Body() payload: SignupPayload) {
+  public signUp(@Body() payload: SignUpDto) {
     return this.service.signup(payload);
   }
 
   @Public()
   @Post('refresh')
-  public refresh(@Body() payload: RefreshTokenPayload) {
+  public refresh(@Body() payload: RefreshTokenDto) {
     return this.service.refresh(payload);
   }
 
   @Get('me')
-  public me(@User() user: Credential) {
-    const { credential_id, username, mail, isAdmin, active, created, updated } = user;
-    return { credential_id, username, mail, isAdmin, active, created, updated };
+  public me(@User() user: Utilisateur) {
+    return this.toPublicProfile(user);
+  }
+
+  @Put('address')
+  public async updateAddress(
+    @User() user: Utilisateur,
+    @Body() payload: UpdateAddressDto,
+  ) {
+    const updated = await this.service.updateAddress(user, payload);
+    return this.toPublicProfile(updated);
+  }
+
+  @Put('password')
+  public updatePassword(
+    @User() user: Utilisateur,
+    @Body() payload: UpdatePasswordDto,
+  ) {
+    return this.service.updatePassword(user, payload);
+  }
+
+  private toPublicProfile(user: Utilisateur) {
+    const {
+      id_utilisateur,
+      nom,
+      prenom,
+      email,
+      role,
+      adresse,
+      code_postal,
+      ville,
+      actif,
+      date_inscription,
+    } = user;
+    return {
+      id_utilisateur,
+      nom,
+      prenom,
+      email,
+      role,
+      adresse,
+      code_postal,
+      ville,
+      actif,
+      date_inscription,
+    };
   }
 
   @Post('logout')
-  public logout(@User() user: Credential) {
+  public logout(@User() user: Utilisateur) {
     return this.service.logout(user);
   }
 
   @Delete('delete/:id')
-  public delete(@Param('id') id: string, @User() user: Credential) {
-    if (user.credential_id !== id && !user.isAdmin) {
+  public delete(@Param('id') id: string, @User() user: Utilisateur) {
+    if (user.id_utilisateur !== id && user.role !== UtilisateurRole.ADMINISTRATEUR) {
       throw new ForbiddenException();
     }
 

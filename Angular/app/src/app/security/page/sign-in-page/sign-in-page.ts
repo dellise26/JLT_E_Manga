@@ -1,29 +1,34 @@
-import { Component, signal, WritableSignal, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, computed, signal, WritableSignal, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { FloatingLabelInputComponent } from '@shared/ui/form/floating-label-input/floating-label-input';
 import { LabelWithParamComponent } from '@shared/ui/text/component/label-with-param/label-with-param';
 import { FormError } from '@shared/ui/form/type';
-import { handleFormError } from '@shared/ui/form/helper';
+import { getFormValidationErrors, handleFormError } from '@shared/ui/form/helper';
 import { AppRoutes } from '@shared/routes/enum';
 import { AuthService } from '../../service/auth.service';
-import { SignInPayload } from '../../data/payload/signin.payload';
+import { SignInDto } from '../../data/dto/signin.dto';
+import { SignInForm } from '../../data/form/signin.form';
 
 @Component({
   selector: 'app-sign-in-page',
   standalone: true,
-  imports: [CommonModule, FloatingLabelInputComponent, ReactiveFormsModule, LabelWithParamComponent, RouterLink],
+  imports: [FloatingLabelInputComponent, ReactiveFormsModule, LabelWithParamComponent, RouterLink],
   templateUrl: './sign-in-page.html',
-  styleUrl: './sign-in-page.scss'
+  styleUrl: '../auth-page.scss'
 })
 export class SignInPageComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  formGroup!: FormGroup;
+  formGroup!: FormGroup<SignInForm>;
   errors: WritableSignal<FormError[]> = signal([]);
+  submitted: WritableSignal<boolean> = signal(false);
+  loading: WritableSignal<boolean> = signal(false);
   loginFailed: WritableSignal<boolean> = signal(false);
+  // On n'affiche que les erreurs des champs déjà modifiés (ou toutes après un essai d'envoi)
+  visibleErrors = computed(() =>
+    this.errors().filter((e) => this.submitted() || this.get(e.control).dirty));
 
   constructor() {
     this.initFormGroup();
@@ -35,14 +40,20 @@ export class SignInPageComponent {
   }
 
   onSubmit(): void {
+    this.submitted.set(true);
     if (this.formGroup.invalid) {
+      this.errors.set(getFormValidationErrors(this.formGroup));
       return;
     }
     this.loginFailed.set(false);
-    const payload: SignInPayload = {
-      ...this.formGroup.value
-    } as SignInPayload;
+    this.loading.set(true);
+    const value = this.formGroup.getRawValue();
+    const payload: SignInDto = {
+      email: value.email.trim().toLowerCase(),
+      password: value.password
+    };
     this.authService.signIn(payload).subscribe((res) => {
+      this.loading.set(false);
       if (res.result) {
         this.router.navigate([AppRoutes.AUTHENTICATED]);
       } else {
@@ -52,9 +63,9 @@ export class SignInPageComponent {
   }
 
   private initFormGroup(): void {
-    this.formGroup = new FormGroup({
-      username: new FormControl<string>('', [Validators.required, Validators.minLength(1), Validators.maxLength(10)]),
-      password: new FormControl<string>('', [Validators.required])
+    this.formGroup = new FormGroup<SignInForm>({
+      email: new FormControl<string>('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+      password: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] })
     });
   }
 }

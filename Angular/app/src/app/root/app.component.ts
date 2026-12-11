@@ -1,18 +1,20 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { AppRoutes } from '@shared/routes/enum';
 import { TranslateService } from '@ngx-translate/core';
 import { Language } from '@shared/core/enum';
+import { SiteHeaderComponent } from '@shared/ui/header';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, SiteHeaderComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
-  translate = inject(TranslateService);
+  readonly routes = AppRoutes;
+  private readonly translate = inject(TranslateService);
 
   ngOnInit(): void {
     this.translate.setFallbackLang(Language.FR);

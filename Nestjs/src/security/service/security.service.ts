@@ -1,66 +1,130 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Credential, RefreshTokenPayload, SignInPayload, SignupPayload } from '../model';
+import {
+  RefreshTokenDto,
+  SignInDto,
+  SignUpDto,
+  UpdateAddressDto,
+  UpdatePasswordDto,
+  Utilisateur,
+  UtilisateurRole,
+} from '../model';
 import { TokenService } from '../jwt/token.service';
 import {
   UserNotFoundException,
   UserAlreadyExistException,
   SignupException,
   CredentialDeleteException,
+  InvalidPasswordException,
 } from '../security.exception';
 import { encryptPassword, comparePassword } from '../utils/password.decoder';
+
+// Même règle que la contrainte CHECK de la table : e-mail sans espaces et en minuscules.
+const normalizeEmail = (email: string): string => email.trim().toLowerCase();
+
+const emptyToNull = (value?: string): string | null => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+};
 
 @Injectable()
 export class SecurityService {
   constructor(
-    @InjectRepository(Credential)
-    private readonly repository: Repository<Credential>,
+    @InjectRepository(Utilisateur)
+    private readonly repository: Repository<Utilisateur>,
     private readonly tokenService: TokenService,
   ) {}
 
-  async detail(id: string): Promise<Credential> {
-    const credential = await this.repository.findOneBy({ credential_id: id });
-    if (!credential) {
+  async detail(id: string): Promise<Utilisateur> {
+    const utilisateur = await this.repository.findOneBy({ id_utilisateur: id });
+    if (!utilisateur || !utilisateur.actif) {
       throw new UserNotFoundException();
     }
 
-    return credential;
+    return utilisateur;
   }
 
-  async signIn(payload: SignInPayload, isAdmin: boolean) {
-    const credential = await this.repository.findOneBy({ username: payload.username, isAdmin });
-    if (!credential?.password || !(await comparePassword(payload.password, credential.password))) {
+  async signIn(payload: SignInDto, adminOnly: boolean) {
+    const utilisateur = await this.repository.findOneBy({
+      email: normalizeEmail(payload.email),
+    });
+    const passwordOk =
+      !!utilisateur?.mot_de_passe_hash &&
+      (await comparePassword(payload.password, utilisateur.mot_de_passe_hash));
+
+    if (
+      !utilisateur ||
+      !passwordOk ||
+      !utilisateur.actif ||
+      (adminOnly && utilisateur.role !== UtilisateurRole.ADMINISTRATEUR)
+    ) {
       throw new UserNotFoundException();
     }
 
-    return this.tokenService.getTokens(credential);
+    return this.tokenService.getTokens(utilisateur);
   }
 
-  async signup(payload: SignupPayload) {
-    const existing = await this.repository.findOneBy({ username: payload.username });
-    if (existing) {
+  async signup(payload: SignUpDto) {
+    const email = normalizeEmail(payload.email);
+    if (await this.repository.existsBy({ email })) {
       throw new UserAlreadyExistException();
     }
 
+    let utilisateur: Utilisateur;
     try {
-      const credential = await this.repository.save(this.repository.create({
-        username: payload.username,
-        password: await encryptPassword(payload.password),
-        mail: payload.mail,
-      }));
-      return this.tokenService.getTokens(credential);
+      utilisateur = await this.repository.save(
+        this.repository.create({
+          nom: payload.nom.trim(),
+          prenom: payload.prenom.trim(),
+          email,
+          mot_de_passe_hash: await encryptPassword(payload.password),
+          adresse: emptyToNull(payload.adresse),
+          code_postal: emptyToNull(payload.code_postal),
+          ville: emptyToNull(payload.ville),
+        }),
+      );
     } catch {
       throw new SignupException();
     }
+
+    return this.tokenService.getTokens(utilisateur);
   }
 
-  async refresh(payload: RefreshTokenPayload) {
+  async refresh(payload: RefreshTokenDto) {
     return this.tokenService.refresh(payload);
   }
 
-  async logout(credential: Credential): Promise<void> {
-    await this.tokenService.deleteFor(credential);
+  async logout(utilisateur: Utilisateur): Promise<void> {
+    await this.tokenService.deleteFor(utilisateur);
+  }
+
+  async updateAddress(
+    utilisateur: Utilisateur,
+    payload: UpdateAddressDto,
+  ): Promise<Utilisateur> {
+    utilisateur.adresse = emptyToNull(payload.adresse);
+    utilisateur.code_postal = emptyToNull(payload.code_postal);
+    utilisateur.ville = emptyToNull(payload.ville);
+    return this.repository.save(utilisateur);
+  }
+
+  async updatePassword(
+    utilisateur: Utilisateur,
+    payload: UpdatePasswordDto,
+  ): Promise<void> {
+    const passwordOk =
+      !!utilisateur.mot_de_passe_hash &&
+      (await comparePassword(
+        payload.currentPassword,
+        utilisateur.mot_de_passe_hash,
+      ));
+    if (!passwordOk) {
+      throw new InvalidPasswordException();
+    }
+
+    utilisateur.mot_de_passe_hash = await encryptPassword(payload.newPassword);
+    await this.repository.save(utilisateur);
   }
 
   async delete(id: string): Promise<void> {

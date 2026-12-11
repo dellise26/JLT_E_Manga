@@ -1,9 +1,25 @@
 {
-  "security-feature.sign-in-page.label.username": "Identifiant",
+  "security-feature.sign-in-page.label.email": "E-mail",
   "security-feature.sign-in-page.label.password": "Mot de passe",
-  "security-feature.sign-in-page.error.username-required": "L'identifiant est requis",
-  "security-feature.sign-in-page.error.password-required": "Le Mot de passe est requis",
   "security-feature.sign-in-page.error.description": "Vous avez {{count}} erreur(s)",
-  "security-feature.sign-in-page.error.mail-required": "L'adresse e-mail est requise",
-  "security-feature.sign-in-page.error.mail-email": "L'adresse e-mail doit être valide"
+  "security-feature.sign-in-page.error.email-required": "L'adresse e-mail est requise",
+  "security-feature.sign-in-page.error.email-email": "L'adresse e-mail doit être valide",
+  "security-feature.sign-in-page.error.password-required": "Le mot de passe est requis",
+
+  "security-feature.sign-up-page.error.description": "Vous avez {{count}} erreur(s)",
+  "security-feature.sign-up-page.error.nom-required": "Le nom est requis",
+  "security-feature.sign-up-page.error.nom-maxlength": "Le nom ne doit pas dépasser 100 caractères",
+  "security-feature.sign-up-page.error.prenom-required": "Le prénom est requis",
+  "security-feature.sign-up-page.error.prenom-maxlength": "Le prénom ne doit pas dépasser 100 caractères",
+  "security-feature.sign-up-page.error.email-required": "L'adresse e-mail est requise",
+  "security-feature.sign-up-page.error.email-email": "L'adresse e-mail doit être valide",
+  "security-feature.sign-up-page.error.email-maxlength": "L'adresse e-mail ne doit pas dépasser 255 caractères",
+  "security-feature.sign-up-page.error.password-required": "Le mot de passe est requis",
+  "security-feature.sign-up-page.error.password-minlength": "Le mot de passe doit contenir au moins 8 caractères",
+  "security-feature.sign-up-page.error.password-maxlength": "Le mot de passe ne doit pas dépasser 72 caractères",
+  "security-feature.sign-up-page.error.confirmPassword-required": "La confirmation du mot de passe est requise",
+  "security-feature.sign-up-page.error.confirmPassword-mismatch": "Les deux mots de passe ne correspondent pas",
+  "security-feature.sign-up-page.error.adresse-maxlength": "L'adresse ne doit pas dépasser 255 caractères",
+  "security-feature.sign-up-page.error.code_postal-maxlength": "Le code postal ne doit pas dépasser 20 caractères",
+  "security-feature.sign-up-page.error.ville-maxlength": "La ville ne doit pas dépasser 100 caractères"
 }

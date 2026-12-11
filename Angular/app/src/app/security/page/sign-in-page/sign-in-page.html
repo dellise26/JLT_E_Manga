@@ -1,19 +1,49 @@
-<form>
-  <app-floating-label-input [label]="'Identifiant'" [control]="get('username')"></app-floating-label-input>
-  <app-floating-label-input [label]="'Mot de passe'" [control]="get('password')" [type]="'password'"></app-floating-label-input>
+<app-site-header>
+  <a class="section-link" routerLink="/" fragment="a-la-une">À la une</a>
+  <a class="section-link" routerLink="/" fragment="meilleures-ventes">Meilleures ventes</a>
+</app-site-header>
 
-  <p *ngIf="errors().length > 0">
-    <app-label-with-param [label]="'security-feature.sign-in-page.error.description'"
-                          [params]="{count: errors().length}"></app-label-with-param>
-  </p>
-  <p *ngFor="let error of errors()">
-    <app-label-with-param
-      [label]="'security-feature.sign-in-page.error.'+error.control+'-'+error.error"></app-label-with-param>
-  </p>
+<main class="page-width">
+  <div class="auth-panel">
+    <section class="auth-form-side">
+      <h1>Connexion</h1>
+      <p class="intro">Connecte-toi à ton espace JLT Manga.</p>
 
-  <p *ngIf="loginFailed()" class="auth-error">Identifiant ou mot de passe incorrect</p>
+      <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" novalidate>
+        <app-floating-label-input [label]="'Adresse e-mail'" [control]="get('email')" [type]="'email'"
+                                  [autocomplete]="'email'"></app-floating-label-input>
+        <app-floating-label-input [label]="'Mot de passe'" [control]="get('password')" [type]="'password'"
+                                  [autocomplete]="'current-password'"></app-floating-label-input>
 
-  <button type="button" (click)="onSubmit()">Se connecter</button>
+        @if (visibleErrors().length > 0) {
+          <div class="form-errors" role="alert">
+            <app-label-with-param [label]="'security-feature.sign-in-page.error.description'"
+                                  [params]="{count: visibleErrors().length}"></app-label-with-param>
+            <ul>
+              @for (error of visibleErrors(); track error.control + error.error) {
+                <li>
+                  <app-label-with-param
+                    [label]="'security-feature.sign-in-page.error.' + error.control + '-' + error.error"></app-label-with-param>
+                </li>
+              }
+            </ul>
+          </div>
+        }
 
-  <a routerLink="/account/signup" class="signup-link">Pas encore de compte ? S'inscrire</a>
-</form>
+        @if (loginFailed()) {
+          <p class="auth-error" role="alert">Adresse e-mail ou mot de passe incorrect</p>
+        }
+
+        <button type="submit" class="primary" [disabled]="loading()">
+          {{ loading() ? 'Connexion…' : 'Se connecter' }} <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="switch">Pas encore de compte ? <a routerLink="/account/signup">Créer un compte</a></p>
+    </section>
+
+    <aside class="auth-art" aria-hidden="true">
+      <img src="/assets/storefront/luffy.png" alt="">
+    </aside>
+  </div>
+</main>

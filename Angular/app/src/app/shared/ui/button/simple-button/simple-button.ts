@@ -5,8 +5,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-simple-button',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './simple-button.html',
-  styleUrl: './simple-button.scss'
+  templateUrl: './simple-button.html'
 })
 export class SimpleButtonComponent {
 }

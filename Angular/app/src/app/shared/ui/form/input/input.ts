@@ -5,8 +5,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-input',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './input.html',
-  styleUrl: './input.scss'
+  templateUrl: './input.html'
 })
 export class InputComponent {
   @Input({ required: true }) title!: string;

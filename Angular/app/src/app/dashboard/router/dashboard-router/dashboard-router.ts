@@ -1,26 +1,11 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
-import { AppNode } from '@shared/routes/enum';
-import { AuthService } from '@security/service';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard-router',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterOutlet],
   templateUrl: './dashboard-router.html',
   styleUrl: './dashboard-router.scss'
 })
-export class DashboardRouterComponent implements OnInit {
-  private readonly authService = inject(AuthService);
-  private readonly router = inject(Router);
-  currentUser = this.authService.currentUser$;
-
-  ngOnInit(): void {
-    this.authService.me().subscribe();
-  }
-
-  logout(): void {
-    this.authService.logout().subscribe(() => this.router.navigate([AppNode.REDIRECT_TO_PUBLIC]));
-  }
-}
+export class DashboardRouterComponent {}

@@ -1,0 +1,210 @@
+:host {
+  --paper: #faf8f3;
+  --line: #ded8ce;
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page-width {
+  width: min(1120px, calc(100% - 96px));
+  margin-inline: auto;
+}
+
+main {
+  padding-block: clamp(18px, 4vw, 52px) clamp(36px, 6vw, 84px);
+}
+
+h1, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.section-link {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.auth-panel {
+  display: grid;
+  min-height: 520px;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf9;
+}
+
+.auth-form-side {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(28px, 4.7vw, 68px);
+}
+
+.auth-form-side h1 {
+  font-size: clamp(2.5rem, 5vw, 4.45rem);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 12px 0 26px;
+  color: #564d4d;
+  line-height: 1.55;
+}
+
+form {
+  max-width: 31rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.row.postal {
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+}
+
+.address-fields {
+  min-inline-size: 0;
+  margin: 10px 0 0;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.address-fields legend {
+  padding: 0 9px 0 0;
+  font-size: .91rem;
+  font-weight: 780;
+}
+
+.address-fields span {
+  color: #665c5b;
+  font-size: .82rem;
+  font-weight: 550;
+}
+
+.form-errors, .auth-error {
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  background: #faecee;
+  color: #742436;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.form-errors ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.primary {
+  display: inline-flex;
+  width: 100%;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 810;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: var(--accent-hover);
+}
+
+.primary:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.switch {
+  margin-top: 24px;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+.switch a {
+  color: var(--accent);
+  font-weight: 800;
+  text-underline-offset: .23em;
+}
+
+.auth-art {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  border-left: 1px solid var(--line);
+  background: #f7f4ed url('/assets/storefront/carousel-manga-panels.jpg') right center / cover no-repeat;
+  padding: 38px;
+}
+
+.auth-art img {
+  display: block;
+  width: min(75%, 265px);
+  max-height: 320px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgb(25 23 42 / 19%));
+}
+
+@media (max-width: 850px) {
+  .page-width {
+    width: calc(100% - 32px);
+  }
+
+  .auth-panel {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-art {
+    display: none;
+  }
+
+  form {
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .section-link {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .section-link {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-form-side {
+    padding: 26px 20px;
+  }
+
+  .row, .row.postal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

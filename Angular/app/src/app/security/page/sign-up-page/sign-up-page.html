@@ -1,18 +1,69 @@
-<form>
-  <app-floating-label-input [label]="'Identifiant'" [control]="get('username')"></app-floating-label-input>
-  <app-floating-label-input [label]="'Mot de passe'" [control]="get('password')" [type]="'password'"></app-floating-label-input>
-  <app-floating-label-input [label]="'Email'" [control]="get('mail')"></app-floating-label-input>
+<app-site-header>
+  <a class="section-link" routerLink="/" fragment="a-la-une">À la une</a>
+  <a class="section-link" routerLink="/" fragment="meilleures-ventes">Meilleures ventes</a>
+</app-site-header>
 
-  <p *ngIf="errors().length > 0">
-    <app-label-with-param [label]="'security-feature.sign-in-page.error.description'"
-                          [params]="{count: errors().length}"></app-label-with-param>
-  </p>
-  <p *ngFor="let error of errors()">
-    <app-label-with-param
-      [label]="'security-feature.sign-in-page.error.'+error.control+'-'+error.error"></app-label-with-param>
-  </p>
+<main class="page-width">
+  <div class="auth-panel">
+    <section class="auth-form-side">
+      <h1>Créer un compte</h1>
+      <p class="intro">Renseigne ton nom, ton e-mail et choisis un mot de passe.</p>
 
-  <p *ngIf="signUpFailed()" class="auth-error">Cet identifiant ou cet email est déjà utilisé</p>
+      <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" novalidate>
+        <div class="row">
+          <app-floating-label-input [label]="'Prénom'" [control]="get('prenom')"
+                                    [autocomplete]="'given-name'"></app-floating-label-input>
+          <app-floating-label-input [label]="'Nom'" [control]="get('nom')"
+                                    [autocomplete]="'family-name'"></app-floating-label-input>
+        </div>
+        <app-floating-label-input [label]="'Adresse e-mail'" [control]="get('email')" [type]="'email'"
+                                  [autocomplete]="'email'"></app-floating-label-input>
+        <app-floating-label-input [label]="'Mot de passe (8 caractères min.)'" [control]="get('password')"
+                                  [type]="'password'" [autocomplete]="'new-password'"></app-floating-label-input>
+        <app-floating-label-input [label]="'Confirmer le mot de passe'" [control]="get('confirmPassword')"
+                                  [type]="'password'" [autocomplete]="'new-password'"></app-floating-label-input>
 
-  <button type="button" (click)="onSubmit()">S'inscrire</button>
-</form>
+        <fieldset class="address-fields">
+          <legend>Adresse de livraison <span>(facultative)</span></legend>
+          <app-floating-label-input [label]="'Adresse'" [control]="get('adresse')"
+                                    [autocomplete]="'street-address'"></app-floating-label-input>
+          <div class="row postal">
+            <app-floating-label-input [label]="'Code postal'" [control]="get('code_postal')"
+                                      [autocomplete]="'postal-code'"></app-floating-label-input>
+            <app-floating-label-input [label]="'Ville'" [control]="get('ville')"
+                                      [autocomplete]="'address-level2'"></app-floating-label-input>
+          </div>
+        </fieldset>
+
+        @if (visibleErrors().length > 0) {
+          <div class="form-errors" role="alert">
+            <app-label-with-param [label]="'security-feature.sign-up-page.error.description'"
+                                  [params]="{count: visibleErrors().length}"></app-label-with-param>
+            <ul>
+              @for (error of visibleErrors(); track error.control + error.error) {
+                <li>
+                  <app-label-with-param
+                    [label]="'security-feature.sign-up-page.error.' + error.control + '-' + error.error"></app-label-with-param>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (signUpFailed()) {
+          <p class="auth-error" role="alert">{{ signUpFailed() }}</p>
+        }
+
+        <button type="submit" class="primary" [disabled]="loading()">
+          {{ loading() ? 'Création…' : 'Créer mon compte' }} <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="switch">Déjà un compte ? <a routerLink="/account">Se connecter</a></p>
+    </section>
+
+    <aside class="auth-art" aria-hidden="true">
+      <img src="/assets/storefront/naruto.jpg" alt="">
+    </aside>
+  </div>
+</main>

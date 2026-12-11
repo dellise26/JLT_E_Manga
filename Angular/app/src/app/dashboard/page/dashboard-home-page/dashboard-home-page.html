@@ -1,1 +1,140 @@
-<h1>Mon compte</h1>
+<div class="profile-layout">
+  <section class="card account-card">
+    @if (user(); as u) {
+      <div class="card-header">
+        <div>
+          <span class="label">Mon profil</span>
+          <h1>Bonjour {{ u.prenom }} <span>!</span></h1>
+        </div>
+        <span class="role-badge">{{ u.role === 'administrateur' ? 'Administrateur' : 'Client' }}</span>
+      </div>
+
+      <dl class="info-grid">
+        <div class="info-item">
+          <dt>Nom complet</dt>
+          <dd>{{ u.prenom }} {{ u.nom }}</dd>
+        </div>
+        <div class="info-item">
+          <dt>Adresse e-mail</dt>
+          <dd>{{ u.email }}</dd>
+        </div>
+        <div class="info-item">
+          <dt>Adresse de livraison</dt>
+          <dd>
+            @if (u.adresse || u.code_postal || u.ville) {
+              {{ u.adresse }}
+              @if (u.adresse && (u.code_postal || u.ville)) { , }
+              {{ u.code_postal }} {{ u.ville }}
+            } @else {
+              <span class="muted">Non renseignée</span>
+            }
+          </dd>
+        </div>
+        <div class="info-item">
+          <dt>Membre depuis</dt>
+          <dd>{{ u.date_inscription | date:'dd/MM/yyyy' }}</dd>
+        </div>
+      </dl>
+    } @else {
+      <p class="loading">Chargement de ton profil…</p>
+    }
+  </section>
+
+  @if (user()) {
+    <div class="forms-grid">
+      <section class="card">
+        <span class="label">Livraison</span>
+        <h2>Modifier mon adresse</h2>
+        <form [formGroup]="addressForm" (ngSubmit)="onSaveAddress()" novalidate>
+          <app-floating-label-input
+            [label]="'Adresse'"
+            [control]="addressForm.controls.adresse"
+            [autocomplete]="'street-address'"
+          ></app-floating-label-input>
+          <div class="row postal">
+            <app-floating-label-input
+              [label]="'Code postal'"
+              [control]="addressForm.controls.code_postal"
+              [autocomplete]="'postal-code'"
+            ></app-floating-label-input>
+            <app-floating-label-input
+              [label]="'Ville'"
+              [control]="addressForm.controls.ville"
+              [autocomplete]="'address-level2'"
+            ></app-floating-label-input>
+          </div>
+
+          @if (addressSuccess()) {
+            <p class="feedback success" role="status">{{ addressSuccess() }}</p>
+          }
+          @if (addressError()) {
+            <p class="feedback error" role="alert">{{ addressError() }}</p>
+          }
+
+          <button type="submit" class="primary" [disabled]="addressSaving()">
+            {{ addressSaving() ? 'Enregistrement…' : 'Enregistrer l’adresse' }}
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <span class="label">Sécurité</span>
+        <h2>Modifier mon mot de passe</h2>
+        <form [formGroup]="passwordForm" (ngSubmit)="onSavePassword()" novalidate>
+          <app-floating-label-input
+            [label]="'Mot de passe actuel'"
+            [control]="passwordForm.controls.currentPassword"
+            [type]="'password'"
+            [autocomplete]="'current-password'"
+          ></app-floating-label-input>
+          <app-floating-label-input
+            [label]="'Nouveau mot de passe (8 caractères min.)'"
+            [control]="passwordForm.controls.newPassword"
+            [type]="'password'"
+            [autocomplete]="'new-password'"
+          ></app-floating-label-input>
+          <app-floating-label-input
+            [label]="'Confirmer le nouveau mot de passe'"
+            [control]="passwordForm.controls.confirmNewPassword"
+            [type]="'password'"
+            [autocomplete]="'new-password'"
+          ></app-floating-label-input>
+
+          @if (passwordSubmitted() && passwordForm.invalid) {
+            <ul class="form-errors" role="alert">
+              @if (passwordForm.controls.currentPassword.hasError('required')) {
+                <li>Le mot de passe actuel est requis.</li>
+              }
+              @if (passwordForm.controls.newPassword.hasError('required')) {
+                <li>Le nouveau mot de passe est requis.</li>
+              }
+              @if (passwordForm.controls.newPassword.hasError('minlength')) {
+                <li>Le nouveau mot de passe doit contenir au moins 8 caractères.</li>
+              }
+              @if (passwordForm.controls.newPassword.hasError('maxlength')) {
+                <li>Le nouveau mot de passe ne doit pas dépasser 72 caractères.</li>
+              }
+              @if (passwordForm.controls.confirmNewPassword.hasError('required')) {
+                <li>La confirmation du nouveau mot de passe est requise.</li>
+              }
+              @if (passwordForm.controls.confirmNewPassword.hasError('mismatch')) {
+                <li>Les deux nouveaux mots de passe ne correspondent pas.</li>
+              }
+            </ul>
+          }
+
+          @if (passwordSuccess()) {
+            <p class="feedback success" role="status">{{ passwordSuccess() }}</p>
+          }
+          @if (passwordError()) {
+            <p class="feedback error" role="alert">{{ passwordError() }}</p>
+          }
+
+          <button type="submit" class="primary" [disabled]="passwordSaving()">
+            {{ passwordSaving() ? 'Mise à jour…' : 'Changer le mot de passe' }}
+          </button>
+        </form>
+      </section>
+    </div>
+  }
+</div>

@@ -1,0 +1,22 @@
+<main class="information">
+  <a class="back" routerLink="/">Retour à l’accueil</a>
+  <h1>{{ title() }}</h1>
+
+  @switch (page()) {
+    @case ('upcoming') {
+      <p>Les prochaines sorties et les précommandes ouvertes seront affichées ici dès qu’elles seront annoncées.</p>
+      <a class="action" routerLink="/" fragment="derniers-arrivages">Voir les derniers arrivages</a>
+    }
+    @case ('gifts') {
+      <p>Compose un coffret de 5 à 10 articles, avec au moins un manga et un goodie. Choisis le thème de la boîte et ajoute un message si tu le souhaites.</p>
+      <p>La composition en ligne sera disponible à l’ouverture de la boutique.</p>
+      <a class="action" routerLink="/" fragment="meilleures-ventes">Découvrir la sélection</a>
+    }
+    @case ('contact') {
+      <p>L’adresse de contact de JLT Manga sera publiée ici à l’ouverture de la boutique.</p>
+    }
+    @case ('terms') {
+      <p>Les conditions générales de vente seront publiées ici avant l’ouverture des commandes.</p>
+    }
+  }
+</main>
