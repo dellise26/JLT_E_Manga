@@ -23,15 +23,9 @@ a {
   color: inherit;
 }
 
-.section-link {
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.section-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .auth-panel {
@@ -184,18 +178,6 @@ form {
 
   form {
     max-width: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .section-link {
-    display: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .section-link {
-    display: none;
   }
 }
 
