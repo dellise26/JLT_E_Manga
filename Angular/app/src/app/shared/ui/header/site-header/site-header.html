@@ -6,18 +6,20 @@
     </a>
 
     <nav aria-label="Navigation principale">
-      <ng-content></ng-content>
-      @if (showAccount()) {
-        @if (isLoggedIn()) {
-          <a class="account" routerLink="/dashboard" [attr.aria-label]="'Mon compte (' + displayName() + ')'">
-            <span class="avatar" aria-hidden="true">{{ initial() }}</span>
-            <span>{{ displayName() }}</span>
-          </a>
-        } @else {
-          <a class="account" routerLink="/account">Se connecter <span aria-hidden="true">→</span></a>
-        }
-      }
-      <ng-content select="[header-after]"></ng-content>
+      <a [routerLink]="routes.CATALOGUE">Catalogue</a>
+      <a [routerLink]="routes.A_PARAITRE">À paraître</a>
+      <a [routerLink]="routes.COFFRETS">Coffrets</a>
     </nav>
+
+    <div class="user-area">
+      @if (isLoggedIn()) {
+        <a class="account" [routerLink]="routes.AUTHENTICATED" [attr.aria-label]="'Mon compte (' + displayName() + ')'">
+          <span class="avatar" aria-hidden="true">{{ initial() }}</span>
+          <span class="account-name">{{ displayName() }}</span>
+        </a>
+      } @else {
+        <a class="account" [routerLink]="routes.PUBLIC">Se connecter <span aria-hidden="true">→</span></a>
+      }
+    </div>
   </div>
 </header>
