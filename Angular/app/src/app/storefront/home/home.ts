@@ -4,6 +4,8 @@ import { AppRoutes } from '@shared/routes/enum';
 
 import { cataloguePrice, dragonBall, jujutsu, luffy, naruto, onePiece } from '../feature/catalogue/model/catalogue-product';
 
+const SHELF_LIMIT = 10;
+
 @Component({
   selector: 'app-home',
   imports: [RouterLink],
@@ -37,8 +39,18 @@ export class HomeComponent {
 
   readonly routes = AppRoutes;
   readonly price = cataloguePrice;
-  readonly bestsellers = [onePiece, jujutsu, dragonBall, luffy, naruto];
-  readonly newArrivals = [naruto, dragonBall, jujutsu, onePiece];
+  readonly shelves = [
+    {
+      id: 'meilleures-ventes',
+      title: 'Meilleures ventes',
+      products: [onePiece, jujutsu, dragonBall, luffy, naruto].slice(0, SHELF_LIMIT),
+    },
+    {
+      id: 'derniers-arrivages',
+      title: 'Derniers arrivages',
+      products: [naruto, dragonBall, jujutsu, onePiece].slice(0, SHELF_LIMIT),
+    },
+  ];
   readonly slideIndex = signal(0);
 
   constructor() {

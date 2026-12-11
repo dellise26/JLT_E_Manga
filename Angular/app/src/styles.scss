@@ -30,7 +30,11 @@ body {
 
   // Palette de la boutique (page d'accueil, connexion, compte)
   --ink: #19172a;
-  --paper: #f7f5ff;
+  --paper: #f3ece1;
+  --surface: #fff;
+  --surface-border: #ded8ce;
+  --frame: #542632;
+  --on-frame: #fff5ec;
   --accent: #9f3f50;
   --accent-hover: #823241;
   --on-accent: #fff;
@@ -39,7 +43,7 @@ body {
   margin: 0;
   font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--theme-black);
-  background: #f4f6f8;
+  background: var(--paper);
 }
 
 * {
