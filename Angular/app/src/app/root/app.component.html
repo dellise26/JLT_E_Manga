@@ -1,1 +1,12 @@
+<app-site-header></app-site-header>
 <router-outlet></router-outlet>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" routerLink="/" aria-label="JLT MANGA, accueil"><span>JLT</span> MANGA</a>
+    <nav aria-label="Liens utiles">
+      <a [routerLink]="routes.CONTACT">Contact</a>
+      <a [routerLink]="routes.CGV">CGV</a>
+    </nav>
+  </div>
+</footer>

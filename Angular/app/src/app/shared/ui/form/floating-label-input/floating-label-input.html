@@ -1,7 +1,5 @@
 <div class="input" [class.invalid]="control.invalid && control.dirty">
-  <input class="floating-input" [id]="inputId" [type]="type" placeholder=" " (focus)="inputFocus=true"
-         (blur)="inputFocus=false" [formControl]="control" [attr.autocomplete]="autocomplete"
+  <label [for]="inputId">{{ label }}</label>
+  <input [id]="inputId" [type]="type" [formControl]="control" [attr.autocomplete]="autocomplete"
          [attr.aria-invalid]="control.invalid && control.dirty">
-  <label class="floating-label" [for]="inputId"
-         [class.fixed-label]="inputFocus || control.value?.length > 0">{{label}}</label>
 </div>

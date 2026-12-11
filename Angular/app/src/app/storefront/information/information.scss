@@ -1,0 +1,59 @@
+:host {
+  --ink: #19172a;
+  --paper: #faf8f3;
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  font-weight: 720;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.information {
+  width: min(840px, calc(100% - 32px));
+  margin-inline: auto;
+  padding-block: clamp(24px, 5vw, 72px);
+}
+
+.back {
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+h1 {
+  margin: 20px 0 16px;
+  font-size: clamp(2.4rem, 6vw, 4.65rem);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+
+p {
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 12px;
+  padding-inline: 16px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--on-accent);
+}

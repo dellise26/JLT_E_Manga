@@ -6,10 +6,17 @@ import {
   Get,
   Param,
   Post,
+  Put,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { SecurityService } from './service/security.service';
-import { RefreshTokenDto, SignInDto, SignUpDto } from './model';
+import {
+  RefreshTokenDto,
+  SignInDto,
+  SignUpDto,
+  UpdateAddressDto,
+  UpdatePasswordDto,
+} from './model';
 import { Public } from '@common/config';
 import { User } from '@common/config';
 import { Utilisateur, UtilisateurRole } from './model';
@@ -46,8 +53,51 @@ export class SecurityController {
 
   @Get('me')
   public me(@User() user: Utilisateur) {
-    const { id_utilisateur, nom, prenom, email, role, adresse, code_postal, ville, actif, date_inscription } = user;
-    return { id_utilisateur, nom, prenom, email, role, adresse, code_postal, ville, actif, date_inscription };
+    return this.toPublicProfile(user);
+  }
+
+  @Put('address')
+  public async updateAddress(
+    @User() user: Utilisateur,
+    @Body() payload: UpdateAddressDto,
+  ) {
+    const updated = await this.service.updateAddress(user, payload);
+    return this.toPublicProfile(updated);
+  }
+
+  @Put('password')
+  public updatePassword(
+    @User() user: Utilisateur,
+    @Body() payload: UpdatePasswordDto,
+  ) {
+    return this.service.updatePassword(user, payload);
+  }
+
+  private toPublicProfile(user: Utilisateur) {
+    const {
+      id_utilisateur,
+      nom,
+      prenom,
+      email,
+      role,
+      adresse,
+      code_postal,
+      ville,
+      actif,
+      date_inscription,
+    } = user;
+    return {
+      id_utilisateur,
+      nom,
+      prenom,
+      email,
+      role,
+      adresse,
+      code_postal,
+      ville,
+      actif,
+      date_inscription,
+    };
   }
 
   @Post('logout')

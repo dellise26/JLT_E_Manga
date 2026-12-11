@@ -1,11 +1,16 @@
-<app-site-header></app-site-header>
+<<<<<<< HEAD
+=======
+<app-site-header>
+  <a class="section-link" routerLink="/" fragment="a-la-une">À la une</a>
+  <a class="section-link" routerLink="/" fragment="meilleures-ventes">Meilleures ventes</a>
+</app-site-header>
 
+>>>>>>> b6f275175c74026f9ad530b8cf2c1f56fafd79f6
 <main class="page-width">
-  <div class="auth-panel" data-color="lilac">
+  <div class="auth-panel">
     <section class="auth-form-side">
-      <span class="label">Mon compte</span>
-      <h1>Bon retour <span>!</span></h1>
-      <p class="intro">Connecte-toi pour retrouver ton compte et tes commandes.</p>
+      <h1>Connexion</h1>
+      <p class="intro">Connecte-toi à ton espace JLT Manga.</p>
 
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" novalidate>
         <app-floating-label-input [label]="'Adresse e-mail'" [control]="get('email')" [type]="'email'"
@@ -41,8 +46,7 @@
     </section>
 
     <aside class="auth-art" aria-hidden="true">
-      <span class="bubble">Content de te revoir !</span>
-      <img src="assets/storefront/luffy.png" alt="">
+      <img src="/assets/storefront/luffy.png" alt="">
     </aside>
   </div>
 </main>

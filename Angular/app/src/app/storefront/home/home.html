@@ -1,73 +1,76 @@
-<app-site-header>
-  <a class="section-link" href="#a-la-une">À la une</a>
-  <a class="section-link" href="#meilleures-ventes">Meilleures ventes</a>
-</app-site-header>
+<main>
+  <section #hero class="hero page-width" aria-label="À la une" aria-roledescription="carrousel">
+    <div class="hero-slides">
+      @for (item of featured; track item.title; let index = $index) {
+        <div class="hero-slide" [class.is-active]="index === slideIndex()" [inert]="index !== slideIndex()">
+          <a class="hero-copy" [routerLink]="item.link">
+            <h1>{{ item.title }}</h1>
+            <p>{{ item.description }}</p>
+          </a>
+          <div class="hero-art" [class.paired]="item.products.length > 1">
+            @for (product of item.products; track product.id) {
+              <a [routerLink]="[routes.CATALOGUE, product.id]">
+                <img [src]="'/assets/storefront/' + product.image" [alt]="product.name"
+                  [attr.fetchpriority]="index === 0 ? 'high' : null">
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
 
-<main class="page-width">
-  <section id="a-la-une" aria-label="À la une" aria-roledescription="carrousel">
-    <h1>Mangas <span>&amp;</span> goodies</h1>
-    <div class="hero" [attr.data-color]="slide().product.color">
-      <div class="hero-inner" aria-live="polite">
-        <div class="hero-copy">
-          <span class="label">{{ slide().product.category }} à la une</span>
-          <h2>{{ slide().title }}</h2>
-          <p>{{ slide().description }}</p>
-          <a class="hero-link" href="#meilleures-ventes">Voir la sélection <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-art">
-          <img
-            [attr.data-category]="slide().product.category"
-            [src]="'assets/storefront/' + slide().product.image"
-            [alt]="slide().product.name + ' · ' + slide().product.detail"
-            fetchpriority="high"
-          >
-        </div>
-      </div>
-      <div class="carousel-controls" aria-label="Commandes du carrousel">
-        <button type="button" class="arrow" (click)="changeSlide(-1)" aria-label="Diapositive précédente">←</button>
-        @for (item of featured; track item.product.name; let index = $index) {
-          <button
-            type="button"
-            class="dot"
-            [attr.aria-label]="'Afficher ' + item.product.name"
-            [attr.aria-pressed]="index === slideIndex()"
-            (click)="slideIndex.set(index)"
-          ></button>
-        }
-        <button type="button" class="arrow" (click)="changeSlide(1)" aria-label="Diapositive suivante">→</button>
-      </div>
+    <div class="hero-dots" role="group" aria-label="Choisir la diapositive">
+      @for (item of featured; track item.title; let index = $index) {
+        <button type="button" [attr.aria-label]="item.title"
+          [attr.aria-pressed]="index === slideIndex()" (click)="slideIndex.set(index)"></button>
+      }
     </div>
   </section>
 
-  <section id="meilleures-ventes" class="bestsellers" aria-labelledby="bestsellers-title">
-    <div class="section-header">
-      <div>
-        <h2 id="bestsellers-title">Meilleures ventes</h2>
-        <p>Sélection de démonstration</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrer la sélection">
-        @for (filter of filters; track filter) {
-          <button
-            type="button"
-            [attr.aria-pressed]="filter === currentFilter()"
-            (click)="currentFilter.set(filter)"
-          >{{ filter === 'Tous' ? filter : filter + 's' }}</button>
-        }
-      </div>
-    </div>
-    <ul class="product-list">
-      @for (product of products(); track product.name) {
-        <li class="product">
-          <div class="product-art" [attr.data-color]="product.color">
-            <img [src]="'assets/storefront/' + product.image" alt="" loading="lazy">
-          </div>
-          <div class="product-copy">
-            <span>{{ product.category }}</span>
-            <h3>{{ product.name }}</h3>
-            <p>{{ product.detail }}</p>
-          </div>
+  <section id="meilleures-ventes" class="shelf page-width" aria-labelledby="bestsellers-title">
+    <header class="shelf-header">
+      <h2 id="bestsellers-title">Meilleures ventes</h2>
+    </header>
+    <ul class="shelf-track bestsellers" tabindex="0" aria-labelledby="bestsellers-title">
+      @for (product of bestsellers; track product.id) {
+        <li>
+          <a class="bestseller" [routerLink]="[routes.CATALOGUE, product.id]">
+            <img [src]="'/assets/storefront/' + product.image" alt="" loading="lazy">
+            <div class="product-copy">
+              <h3>{{ product.name }}</h3>
+              <p>{{ price.format(product.price) }}</p>
+            </div>
+          </a>
         </li>
       }
     </ul>
+  </section>
+
+  <section id="derniers-arrivages" class="shelf arrivals-band" aria-labelledby="arrivals-title">
+    <div class="page-width">
+      <header class="shelf-header">
+        <h2 id="arrivals-title">Derniers arrivages</h2>
+      </header>
+      <ul class="shelf-track arrivals" tabindex="0" aria-labelledby="arrivals-title">
+        @for (product of newArrivals; track product.id) {
+          <li>
+            <a [routerLink]="[routes.CATALOGUE, product.id]">
+              <img [src]="'/assets/storefront/' + product.image" alt="" loading="lazy">
+              <h3>{{ product.name }}</h3>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="gift" aria-labelledby="gift-title">
+    <div class="page-width gift-content">
+      <div class="gift-copy">
+        <h2 id="gift-title">Compose ton coffret</h2>
+        <p>Choisis les mangas et les goodies à offrir.</p>
+      </div>
+      <a class="gift-action" [routerLink]="routes.COFFRETS">Découvrir les coffrets</a>
+    </div>
   </section>
 </main>

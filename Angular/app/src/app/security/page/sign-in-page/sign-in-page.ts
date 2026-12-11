@@ -3,7 +3,6 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { FloatingLabelInputComponent } from '@shared/ui/form/floating-label-input/floating-label-input';
 import { LabelWithParamComponent } from '@shared/ui/text/component/label-with-param/label-with-param';
-import { SiteHeaderComponent } from '@shared/ui/header';
 import { FormError } from '@shared/ui/form/type';
 import { getFormValidationErrors, handleFormError } from '@shared/ui/form/helper';
 import { AppRoutes } from '@shared/routes/enum';
@@ -14,7 +13,7 @@ import { SignInForm } from '../../data/form/signin.form';
 @Component({
   selector: 'app-sign-in-page',
   standalone: true,
-  imports: [FloatingLabelInputComponent, ReactiveFormsModule, LabelWithParamComponent, RouterLink, SiteHeaderComponent],
+  imports: [FloatingLabelInputComponent, ReactiveFormsModule, LabelWithParamComponent, RouterLink],
   templateUrl: './sign-in-page.html',
   styleUrl: '../auth-page.scss'
 })

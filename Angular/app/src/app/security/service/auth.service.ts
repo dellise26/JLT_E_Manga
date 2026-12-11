@@ -6,6 +6,8 @@ import { ApiResponse } from '@shared/core/model/types';
 import { ApiURI } from '@shared/api/enum';
 import { SignInDto } from '../data/dto/signin.dto';
 import { SignUpDto } from '../data/dto/signup.dto';
+import { UpdateAddressDto } from '../data/dto/update-address.dto';
+import { UpdatePasswordDto } from '../data/dto/update-password.dto';
 import { Utilisateur } from '../data/model/utilisateur';
 
 @Injectable({ providedIn: 'root' })
@@ -35,6 +37,20 @@ export class AuthService {
         }
       })
     );
+  }
+
+  updateAddress(payload: UpdateAddressDto): Observable<ApiResponse> {
+    return this.api.put(ApiURI.UPDATE_ADDRESS, payload).pipe(
+      tap((res: ApiResponse) => {
+        if (res.result) {
+          this.currentUser$.set(res.data as Utilisateur);
+        }
+      })
+    );
+  }
+
+  updatePassword(payload: UpdatePasswordDto): Observable<ApiResponse> {
+    return this.api.put(ApiURI.UPDATE_PASSWORD, payload);
   }
 
   logout(): Observable<ApiResponse> {
