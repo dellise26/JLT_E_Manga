@@ -1,7 +1,5 @@
 :host {
   --ink: #19172a;
-  --paper: #faf8f3;
-  --line: #ded8ce;
   display: block;
   background-color: var(--paper);
   color: var(--ink);
@@ -47,30 +45,38 @@ h2 {
   justify-content: center;
   padding-inline: 20px;
   border-radius: 5px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 800;
   text-decoration: none;
 }
 
 .gift-action:hover {
-  background: #ece1d4;
+  background: var(--accent-hover);
 }
 
 .gift-action:focus-visible {
-  outline-color: var(--on-accent);
+  outline-color: var(--accent);
 }
 
 .hero {
   position: relative;
+  margin-block-start: clamp(16px, 2vw, 28px);
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--surface-border);
   border-radius: 14px;
+  background: var(--surface);
 }
 
-.hero {
-  background: #f7f4ed url('/assets/storefront/carousel-manga-panels.jpg') center / 100% 100% no-repeat;
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/assets/storefront/carousel-manga-panels.jpg') center / 100% 100% no-repeat;
+  filter: brightness(1.11);
+  pointer-events: none;
+  content: '';
 }
 
 .hero-slides {
@@ -192,8 +198,8 @@ h2 {
 }
 
 .gift {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .gift-content {
@@ -219,7 +225,7 @@ h2 {
     width: calc(100% - 32px);
   }
 
-  .hero {
+  .hero::before {
     background-position: right center;
     background-size: cover;
   }

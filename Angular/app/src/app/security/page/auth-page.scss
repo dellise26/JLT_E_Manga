@@ -1,6 +1,4 @@
 :host {
-  --paper: #faf8f3;
-  --line: #ded8ce;
   display: block;
   background: var(--paper);
   color: var(--ink);
@@ -33,9 +31,9 @@ a:focus-visible, button:focus-visible {
   min-height: 520px;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--surface-border);
   border-radius: 14px;
-  background: #fffdf9;
+  background: var(--surface);
 }
 
 .auth-form-side {
@@ -77,7 +75,7 @@ form {
   margin: 10px 0 0;
   padding: 14px 0 0;
   border: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-border);
 }
 
 .address-fields legend {
@@ -146,12 +144,24 @@ form {
 }
 
 .auth-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   justify-items: center;
   align-items: center;
-  border-left: 1px solid var(--line);
-  background: #f7f4ed url('/assets/storefront/carousel-manga-panels.jpg') right center / cover no-repeat;
+  border-left: 1px solid var(--surface-border);
+  background: var(--surface);
   padding: 38px;
+}
+
+.auth-art::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/assets/storefront/carousel-manga-panels.jpg') right center / cover no-repeat;
+  filter: brightness(1.11);
+  content: '';
 }
 
 .auth-art img {
