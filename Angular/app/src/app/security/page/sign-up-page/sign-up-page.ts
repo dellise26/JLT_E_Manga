@@ -18,6 +18,10 @@ import { AppRoutes } from '@shared/routes/enum';
 import { AuthService } from '../../service/auth.service';
 import { SignUpDto } from '../../data/dto/signup.dto';
 import { SignUpForm } from '../../data/form/signup.form';
+import {
+  GoogleSignInButtonComponent,
+  getGoogleAuthErrorMessage,
+} from '../../component/google-sign-in-button/google-sign-in-button';
 
 // Le champ de confirmation doit être identique au champ "password" du même formulaire
 const matchPasswordValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
@@ -28,7 +32,13 @@ const matchPasswordValidator: ValidatorFn = (control: AbstractControl): Validati
 @Component({
   selector: 'app-sign-up-page',
   standalone: true,
-  imports: [FloatingLabelInputComponent, ReactiveFormsModule, LabelWithParamComponent, RouterLink],
+  imports: [
+    FloatingLabelInputComponent,
+    ReactiveFormsModule,
+    LabelWithParamComponent,
+    RouterLink,
+    GoogleSignInButtonComponent,
+  ],
   templateUrl: './sign-up-page.html',
   styleUrl: '../auth-page.scss'
 })
@@ -87,6 +97,19 @@ export class SignUpPageComponent {
         this.signUpFailed.set('Certaines informations sont invalides');
       } else {
         this.signUpFailed.set('Impossible de créer le compte, réessayez plus tard');
+      }
+    });
+  }
+
+  onGoogleCredential(credential: string): void {
+    this.signUpFailed.set('');
+    this.loading.set(true);
+    this.authService.signInWithGoogle(credential).subscribe((res) => {
+      this.loading.set(false);
+      if (res.result) {
+        this.router.navigate([AppRoutes.AUTHENTICATED]);
+      } else {
+        this.signUpFailed.set(getGoogleAuthErrorMessage(res));
       }
     });
   }

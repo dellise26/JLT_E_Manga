@@ -12,8 +12,10 @@ export enum ConfigKey {
   JWT_REFRESH_TOKEN_EXPIRE_IN = 'JWT_REFRESH_TOKEN_EXPIRE_IN',
   APP_PORT = 'APP_PORT',
   APP_BASE_URL = 'APP_BASE_URL',
+  GOOGLE_CLIENT_ID = 'GOOGLE_CLIENT_ID',
 }
 
-export const configMinimalKeys: ConfigKey[] = Object.keys(
-  ConfigKey,
-) as ConfigKey[];
+// GOOGLE_CLIENT_ID est optionnel afin que l'API démarre même si la connexion Google n'est pas configurée.
+export const configMinimalKeys: ConfigKey[] = (
+  Object.keys(ConfigKey) as ConfigKey[]
+).filter((key) => key !== ConfigKey.GOOGLE_CLIENT_ID);

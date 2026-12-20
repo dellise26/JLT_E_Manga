@@ -1,0 +1,12 @@
+<div class="google-auth" [hidden]="!ready() && !missingClientIdInDev()">
+  <div class="divider" aria-hidden="true">
+    <span>ou</span>
+  </div>
+  <div #buttonContainer class="google-button-slot" [hidden]="!ready()"></div>
+
+  @if (missingClientIdInDev()) {
+    <div class="dev-hint" role="note">
+      Renseigne <code>GOOGLE_CLIENT_ID</code> dans <code>Nestjs/.env</code> puis redémarre l’API pour activer le bouton Google.
+    </div>
+  }
+</div>

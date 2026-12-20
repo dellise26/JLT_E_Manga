@@ -11,6 +11,7 @@ import {
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { SecurityService } from './service/security.service';
 import {
+  GoogleSignInDto,
   RefreshTokenDto,
   SignInDto,
   SignUpDto,
@@ -43,6 +44,18 @@ export class SecurityController {
   @Post('signup')
   public signUp(@Body() payload: SignUpDto) {
     return this.service.signup(payload);
+  }
+
+  @Public()
+  @Get('google/config')
+  public googleConfig() {
+    return { clientId: this.service.getGoogleClientId() };
+  }
+
+  @Public()
+  @Post('google')
+  public googleSignIn(@Body() payload: GoogleSignInDto) {
+    return this.service.signInWithGoogle(payload);
   }
 
   @Public()
@@ -97,6 +110,8 @@ export class SecurityController {
       ville,
       actif,
       date_inscription,
+      hasPassword: !!user.mot_de_passe_hash,
+      hasGoogleAccount: !!user.google_id,
     };
   }
 

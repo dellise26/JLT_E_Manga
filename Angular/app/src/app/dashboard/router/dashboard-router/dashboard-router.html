@@ -1,6 +1,10 @@
 <main class="page-width">
-  <div class="account-actions">
+  <div class="account-bar">
+    <a class="back-link" [routerLink]="routes.CATALOGUE">
+      <span aria-hidden="true">←</span> Retour au catalogue
+    </a>
     <button class="logout-btn" type="button" (click)="logout()">Déconnexion</button>
   </div>
+
   <router-outlet></router-outlet>
 </main>

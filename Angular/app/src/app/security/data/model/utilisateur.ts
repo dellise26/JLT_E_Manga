@@ -9,4 +9,6 @@ export interface Utilisateur {
   ville: string | null;
   actif: boolean;
   date_inscription: string;
+  hasPassword?: boolean;
+  hasGoogleAccount?: boolean;
 }
