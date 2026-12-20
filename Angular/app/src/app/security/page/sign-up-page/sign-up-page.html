@@ -54,6 +54,11 @@
         </button>
       </form>
 
+      <app-google-sign-in-button
+        text="signup_with"
+        (credentialReceived)="onGoogleCredential($event)"
+      ></app-google-sign-in-button>
+
       <p class="switch">Déjà un compte ? <a routerLink="/account">Se connecter</a></p>
     </section>
 

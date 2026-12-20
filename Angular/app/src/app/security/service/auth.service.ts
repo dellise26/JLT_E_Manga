@@ -1,5 +1,5 @@
 import { Injectable, inject, signal, WritableSignal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { Observable, map, of, tap } from 'rxjs';
 import { ApiService } from '@shared/api/service/api.service';
 import { TokenService } from '@shared/api/service/token.service';
 import { ApiResponse } from '@shared/core/model/types';
@@ -16,6 +16,7 @@ export class AuthService {
   private readonly tokenService = inject(TokenService);
 
   currentUser$: WritableSignal<Utilisateur | null> = signal(null);
+  private googleClientIdCache?: string | null;
 
   signIn(payload: SignInDto): Observable<ApiResponse> {
     return this.api.post(ApiURI.SIGN_IN, payload).pipe(
@@ -25,6 +26,29 @@ export class AuthService {
 
   signUp(payload: SignUpDto): Observable<ApiResponse> {
     return this.api.post(ApiURI.SIGN_UP, payload).pipe(
+      tap((res: ApiResponse) => this.handleSession(res))
+    );
+  }
+
+  getGoogleClientId(): Observable<string | null> {
+    if (this.googleClientIdCache !== undefined) {
+      return of(this.googleClientIdCache);
+    }
+    return this.api.get(ApiURI.GOOGLE_CONFIG).pipe(
+      map((res: ApiResponse) => {
+        if (!res.result) {
+          return null;
+        }
+        const id = typeof res.data?.clientId === 'string' ? res.data.clientId.trim() : '';
+        const value = id || null;
+        this.googleClientIdCache = value;
+        return value;
+      })
+    );
+  }
+
+  signInWithGoogle(credential: string): Observable<ApiResponse> {
+    return this.api.post(ApiURI.GOOGLE_SIGN_IN, { credential }).pipe(
       tap((res: ApiResponse) => this.handleSession(res))
     );
   }

@@ -4,6 +4,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { Token, Utilisateur } from './model';
 import { TokenService } from './jwt/token.service';
 import { SecurityService } from './service/security.service';
+import { GoogleAuthService } from './service/google-auth.service';
 import { SecurityController } from './security.controller';
 import { configManager } from '@common/config';
 import { ConfigKey } from '@common/config/enum';
@@ -20,7 +21,7 @@ import { ConfigKey } from '@common/config/enum';
     TypeOrmModule.forFeature([Utilisateur, Token]),
   ],
   exports: [SecurityService],
-  providers: [SecurityService, TokenService],
+  providers: [SecurityService, GoogleAuthService, TokenService],
   controllers: [SecurityController],
 })
 export class SecurityModule {}
