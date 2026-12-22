@@ -1,18 +1,21 @@
 <main>
   <section #hero class="hero page-width" aria-label="À la une" aria-roledescription="carrousel">
     <div class="hero-slides">
-      @for (item of featured; track item.title; let index = $index) {
-        <div class="hero-slide" [class.is-active]="index === slideIndex()" [inert]="index !== slideIndex()">
-          <a class="hero-copy" [routerLink]="routes.CATALOGUE">
-            <h1>{{ item.title }}</h1>
-            <p>{{ item.description }}</p>
-          </a>
-          <div class="hero-art" [class.paired]="item.images.length > 1">
-            @for (image of item.images; track image) {
-              <a [routerLink]="routes.CATALOGUE">
-                <img [src]="'/assets/storefront/' + image" alt=""
-                  [attr.fetchpriority]="index === 0 ? 'high' : null">
-              </a>
+      @for (slide of slides; track slide.titre; let index = $index) {
+        <div class="hero-slide" [class.is-active]="index === slideIndex()">
+          <div class="hero-copy">
+            <h1>{{ slide.titre }}</h1>
+            <p>{{ slide.description }}</p>
+            <div class="hero-actions">
+              <a class="button" [routerLink]="lien(slide.article)">{{ slide.action }}</a>
+              @if (index === 0) {
+                <a class="button button-outline" [routerLink]="routes.A_PARAITRE">À paraître</a>
+              }
+            </div>
+          </div>
+          <div [class]="'hero-art art-' + index">
+            @for (image of slide.images; track image) {
+              <img [src]="'/assets/storefront/' + image" alt="">
             }
           </div>
         </div>
@@ -20,40 +23,70 @@
     </div>
 
     <div class="hero-dots" role="group" aria-label="Choisir la diapositive">
-      @for (item of featured; track item.title; let index = $index) {
-        <button type="button" [attr.aria-label]="item.title"
+      @for (slide of slides; track slide.titre; let index = $index) {
+        <button type="button" [attr.aria-label]="slide.titre"
           [attr.aria-pressed]="index === slideIndex()" (click)="slideIndex.set(index)"></button>
       }
     </div>
   </section>
 
-  @for (shelf of shelves(); track shelf.id) {
-    <section class="shelf" [class.arrivals-band]="shelf.id === 'derniers-arrivages'"
-      [id]="shelf.id" [attr.aria-labelledby]="shelf.id + '-title'">
+  @if (promotions()[0]; as promo) {
+    <section class="shelf page-width" id="promotions" aria-labelledby="promotions-title">
+      <h2 id="promotions-title" data-kanji="特価">Promotions du mois</h2>
+      <article class="promo">
+        <img [src]="image(promo)" alt="">
+        <div class="promo-copy">
+          <h3>{{ promo.titre }}</h3>
+          <p class="promo-description">{{ promo.description }}</p>
+          <p class="promo-price">
+            <b>{{ promo.prixPromotionnel | number:'1.2-2' }} €</b>
+            <s>{{ promo.prix | number:'1.2-2' }} €</s>
+          </p>
+          <a class="button button-light" [routerLink]="[routes.CATALOGUE, promo.idArticle]">Voir l’article</a>
+        </div>
+        <span class="promo-rate">−{{ reduction(promo) }} %</span>
+      </article>
+      @if (promotions().length > 1) {
+        <ul class="cards">
+          @for (article of promotions().slice(1); track article.idArticle) {
+            <li><ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: article }" /></li>
+          }
+        </ul>
+      }
+    </section>
+  }
+
+  @if (mangas().length > 0) {
+    <section class="shelf page-width" id="derniers-arrivages" aria-labelledby="arrivages-title">
+      <div class="shelf-head">
+        <h2 id="arrivages-title" data-kanji="新刊">Derniers mangas arrivés</h2>
+        <a [routerLink]="routes.CATALOGUE">Tout le catalogue →</a>
+      </div>
+      <ul class="cards">
+        @for (article of mangas(); track article.idArticle) {
+          <li><ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: article }" /></li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (aParaitre().length > 0) {
+    <section class="soon" id="bientot-disponibles" aria-labelledby="soon-title">
       <div class="page-width">
         <div class="shelf-head">
-          <h2 [id]="shelf.id + '-title'">{{ shelf.title }}</h2>
-          @if (shelf.id === 'bientot-disponibles') {
-            <a [routerLink]="routes.A_PARAITRE">Voir tout <span aria-hidden="true">→</span></a>
-          }
+          <h2 id="soon-title" data-kanji="予約">Bientôt disponibles</h2>
+          <a [routerLink]="routes.A_PARAITRE">Voir tout →</a>
         </div>
-        <ul class="shelf-track" tabindex="0" [attr.aria-labelledby]="shelf.id + '-title'">
-          @for (product of shelf.products; track product.idArticle) {
+        <ul class="dates">
+          @for (article of aParaitre().slice(0, 4); track article.idArticle) {
             <li>
-              <a class="shelf-card" [routerLink]="[routes.CATALOGUE, product.idArticle]">
-                @if (product.dateSortie && shelf.id === 'bientot-disponibles') {
-                  <span class="release">{{ jour(product.dateSortie) }}</span>
-                }
-                <img [src]="'/assets/storefront/' + (product.image ?? 'placeholder.svg')" alt="" loading="lazy">
-                <div class="product-copy">
-                  <h3>{{ product.titre }}</h3>
-                  <p>
-                    {{ (product.prixPromotionnel ?? product.prix) | number:'1.2-2' }} €
-                    @if (product.prixPromotionnel) {
-                      <s>{{ product.prix | number:'1.2-2' }} €</s>
-                    }
-                  </p>
-                </div>
+              <a [routerLink]="[routes.CATALOGUE, article.idArticle]">
+                <span class="date">
+                  <b>{{ date(article, { day: '2-digit' }) }}</b>
+                  {{ date(article, { month: 'long' }) }}
+                </span>
+                <h3>{{ article.titre }}</h3>
+                <p>{{ (article.prixPromotionnel ?? article.prix) | number:'1.2-2' }} €</p>
               </a>
             </li>
           }
@@ -62,13 +95,39 @@
     </section>
   }
 
-  <section class="gift" aria-labelledby="gift-title">
-    <div class="page-width gift-content">
-      <div class="gift-copy">
-        <h2 id="gift-title">Compose ton coffret</h2>
-        <p>Choisis les mangas et les goodies à offrir.</p>
-      </div>
-      <a class="gift-action" [routerLink]="routes.COFFRETS">Découvrir les coffrets</a>
+  <section class="gift page-width" aria-labelledby="gift-title">
+    <div class="gift-copy">
+      <h2 id="gift-title" data-kanji="贈物">Compose ton coffret</h2>
+      <p>Choisis les mangas et les goodies à offrir.</p>
+      <a class="button" [routerLink]="routes.COFFRETS">Découvrir les coffrets</a>
+    </div>
+    <div class="gift-art">
+      <img src="/assets/storefront/naruto.jpg" alt="" loading="lazy">
+      <img src="/assets/storefront/jujutsu.jpg" alt="" loading="lazy">
+      <img src="/assets/storefront/luffy.png" alt="" loading="lazy">
     </div>
   </section>
 </main>
+
+<ng-template #card let-article>
+  <a class="card" [routerLink]="[routes.CATALOGUE, article.idArticle]">
+    <img [src]="image(article)" alt="" loading="lazy">
+    <div class="card-copy">
+      <h3>{{ article.titre }}</h3>
+      <p class="card-price">
+        {{ (article.prixPromotionnel ?? article.prix) | number:'1.2-2' }} €
+        @if (article.prixPromotionnel) {
+          <s>{{ article.prix | number:'1.2-2' }} €</s>
+        }
+      </p>
+      <p [class]="'stock ' + article.disponibilite">
+        @switch (article.disponibilite) {
+          @case ('rupture') { Rupture de stock }
+          @case ('stock_faible') { Plus que {{ article.stock }} exemplaires }
+          @case ('precommande') { Précommande }
+          @default { En stock }
+        }
+      </p>
+    </div>
+  </a>
+</ng-template>
