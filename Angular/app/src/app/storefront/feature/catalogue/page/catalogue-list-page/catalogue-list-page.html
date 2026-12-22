@@ -1,6 +1,6 @@
 <main class="page-width">
   <header class="catalogue-intro">
-    <h1>Catalogue</h1>
+    <h1 data-kanji="漫画">Catalogue</h1>
     <input #search type="search" aria-label="Rechercher par titre ou ISBN" placeholder="Rechercher par titre ou ISBN"
       [value]="filter().recherche ?? ''" (input)="setFilter('recherche', search.value)">
   </header>
