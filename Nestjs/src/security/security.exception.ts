@@ -46,3 +46,27 @@ export class InvalidPasswordException extends ApiException {
         super(ApiCodeResponse.INVALID_PASSWORD, 200);
     }
 }
+
+export class GoogleAuthNotConfiguredException extends ApiException {
+    constructor() {
+        super(ApiCodeResponse.GOOGLE_AUTH_NOT_CONFIGURED, 503);
+    }
+}
+
+export class GoogleAuthInvalidException extends ApiException {
+    constructor() {
+        super(ApiCodeResponse.GOOGLE_AUTH_INVALID, 401);
+    }
+}
+
+export class GoogleAccountConflictException extends ApiException {
+    constructor() {
+        super(ApiCodeResponse.GOOGLE_ACCOUNT_CONFLICT, 409);
+    }
+}
+
+export class AccountDisabledException extends ApiException {
+    constructor() {
+        super(ApiCodeResponse.ACCOUNT_DISABLED, 403);
+    }
+}

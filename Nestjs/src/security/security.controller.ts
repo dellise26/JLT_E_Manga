@@ -7,10 +7,13 @@ import {
   Param,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { SecurityService } from './service/security.service';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import {
+  GoogleSignInDto,
   RefreshTokenDto,
   SignInDto,
   SignUpDto,
@@ -28,21 +31,37 @@ export class SecurityController {
   constructor(private readonly service: SecurityService) {}
 
   @Public()
+  @UseGuards(ThrottlerGuard)
   @Post('signin')
   public signIn(@Body() payload: SignInDto) {
     return this.service.signIn(payload, false);
   }
 
   @Public()
+  @UseGuards(ThrottlerGuard)
   @Post('admin-signin')
   public adminSignIn(@Body() payload: SignInDto) {
     return this.service.signIn(payload, true);
   }
 
   @Public()
+  @UseGuards(ThrottlerGuard)
   @Post('signup')
   public signUp(@Body() payload: SignUpDto) {
     return this.service.signup(payload);
+  }
+
+  @Public()
+  @Get('google/config')
+  public googleConfig() {
+    return { clientId: this.service.getGoogleClientId() };
+  }
+
+  @Public()
+  @UseGuards(ThrottlerGuard)
+  @Post('google')
+  public googleSignIn(@Body() payload: GoogleSignInDto) {
+    return this.service.signInWithGoogle(payload);
   }
 
   @Public()
@@ -97,6 +116,8 @@ export class SecurityController {
       ville,
       actif,
       date_inscription,
+      hasPassword: !!user.mot_de_passe_hash,
+      hasGoogleAccount: !!user.google_id,
     };
   }
 

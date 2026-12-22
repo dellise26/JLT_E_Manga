@@ -1,0 +1,111 @@
+<main class="page-width">
+  <nav aria-label="Informations légales">
+    <a [routerLink]="routes.CGV" routerLinkActive="active">CGV</a>
+    <a [routerLink]="routes.CONFIDENTIALITE" routerLinkActive="active">Confidentialité</a>
+    <a [routerLink]="routes.MENTIONS_LEGALES" routerLinkActive="active">Mentions légales</a>
+  </nav>
+
+  <article>
+    @switch (page) {
+      @case ('cgv') {
+        <h1>Conditions générales de vente</h1>
+        <p class="date">Mise à jour le 22 décembre 2026</p>
+        <section>
+          <h2>1. Objet</h2>
+          <p>Les présentes conditions générales s’appliquent à toute commande passée sur le site JLT Manga.</p>
+          <p>JLT Manga, Rue de l’Exemple 1, 1000 Bruxelles · TVA BE 0000.000.000 · contact&#64;jltmanga.example</p>
+        </section>
+        <section>
+          <h2>2. Prix</h2>
+          <p>Les prix sont indiqués en euros, TVA comprise : 6 % pour les mangas, 21 % pour les goodies.</p>
+        </section>
+        <section>
+          <h2>3. Commande</h2>
+          <p>Un compte client est nécessaire pour commander. Les articles sont réservés à la validation de la commande.</p>
+        </section>
+        <section>
+          <h2>4. Paiement</h2>
+          <p>Le paiement s’effectue en ligne par carte bancaire, Bancontact ou PayPal, via Stripe.</p>
+        </section>
+        <section>
+          <h2>5. Précommandes</h2>
+          <p>Les précommandes sont limitées à 5 exemplaires par client et par titre. Elles sont payées à la commande et expédiées à la sortie de l’article.</p>
+        </section>
+        <section>
+          <h2>6. Livraison</h2>
+          <p>La livraison se fait à domicile, en Belgique. Elle est gratuite à partir de 35 € d’achat.</p>
+        </section>
+        <section>
+          <h2>7. Droit de rétractation</h2>
+          <p>Le client dispose de 14 jours après la réception pour se rétracter, par e-mail à contact&#64;jltmanga.example. Ce droit ne s’applique pas aux coffrets personnalisés.</p>
+        </section>
+        <section>
+          <h2>8. Garantie</h2>
+          <p>Les articles bénéficient de la garantie légale de conformité de 2 ans.</p>
+        </section>
+      }
+      @case ('confidentialite') {
+        <h1>Politique de confidentialité</h1>
+        <p class="date">Mise à jour le 22 décembre 2026</p>
+        <section>
+          <h2>1. Responsable du traitement</h2>
+          <p>JLT Manga, Rue de l’Exemple 1, 1000 Bruxelles · contact&#64;jltmanga.example</p>
+        </section>
+        <section>
+          <h2>2. Données collectées</h2>
+          <p>Lors de l’inscription : nom, prénom, adresse e-mail et mot de passe. L’adresse de livraison est facultative.</p>
+          <p>Lors de l’utilisation du site : contenu du panier.</p>
+        </section>
+        <section>
+          <h2>3. Connexion avec Google</h2>
+          <p>Google transmet le nom, le prénom et l’adresse e-mail du compte utilisé. Le mot de passe Google n’est pas transmis.</p>
+        </section>
+        <section>
+          <h2>4. Utilisation</h2>
+          <p>Les données servent à gérer le compte client, le panier et les commandes. Elles ne sont ni vendues ni utilisées à des fins publicitaires.</p>
+        </section>
+        <section>
+          <h2>5. Conservation</h2>
+          <p>Les données sont conservées jusqu’à la suppression du compte.</p>
+        </section>
+        <section>
+          <h2>6. Sécurité</h2>
+          <p>Les mots de passe sont enregistrés sous forme chiffrée. Les échanges avec le site sont protégés par HTTPS.</p>
+        </section>
+        <section>
+          <h2>7. Cookies</h2>
+          <p>Le site n’utilise pas de cookie publicitaire. Les informations de connexion sont enregistrées dans le navigateur et supprimées à la déconnexion.</p>
+        </section>
+        <section>
+          <h2>8. Droits du client</h2>
+          <p>Le client peut demander l’accès à ses données, leur rectification ou leur suppression à contact&#64;jltmanga.example.</p>
+          <p>Une réclamation peut être introduite auprès de l’Autorité de protection des données.</p>
+        </section>
+      }
+      @case ('mentions-legales') {
+        <h1>Mentions légales</h1>
+        <p class="date">Mise à jour le 22 décembre 2026</p>
+        <section>
+          <h2>1. Éditeur</h2>
+          <p>JLT Manga</p>
+          <p>Rue de l’Exemple 1, 1000 Bruxelles</p>
+          <p>TVA BE 0000.000.000</p>
+          <p>contact&#64;jltmanga.example</p>
+        </section>
+        <section>
+          <h2>2. Responsables de la publication</h2>
+          <p>Hamza Dellise et Olivier Stregnaerts</p>
+          <p>Site réalisé dans le cadre d’un projet d’études.</p>
+        </section>
+        <section>
+          <h2>3. Hébergement</h2>
+          <p>Serveur privé virtuel (VPS).</p>
+        </section>
+        <section>
+          <h2>4. Propriété intellectuelle</h2>
+          <p>Les images et les titres des œuvres appartiennent à leurs auteurs et éditeurs respectifs.</p>
+        </section>
+      }
+    }
+  </article>
+</main>

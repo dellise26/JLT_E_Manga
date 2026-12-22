@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import {
+  GoogleSignInDto,
   RefreshTokenDto,
   SignInDto,
   SignUpDto,
@@ -11,16 +12,19 @@ import {
   UtilisateurRole,
 } from '../model';
 import { TokenService } from '../jwt/token.service';
+import { GoogleAuthService } from './google-auth.service';
+import { MailService } from '../../mail/mail.service';
 import {
-  UserNotFoundException,
-  UserAlreadyExistException,
-  SignupException,
+  AccountDisabledException,
   CredentialDeleteException,
+  GoogleAccountConflictException,
   InvalidPasswordException,
+  SignupException,
+  UserAlreadyExistException,
+  UserNotFoundException,
 } from '../security.exception';
 import { encryptPassword, comparePassword } from '../utils/password.decoder';
 
-// Même règle que la contrainte CHECK de la table : e-mail sans espaces et en minuscules.
 const normalizeEmail = (email: string): string => email.trim().toLowerCase();
 
 const emptyToNull = (value?: string): string | null => {
@@ -34,7 +38,13 @@ export class SecurityService {
     @InjectRepository(Utilisateur)
     private readonly repository: Repository<Utilisateur>,
     private readonly tokenService: TokenService,
+    private readonly googleAuthService: GoogleAuthService,
+    private readonly mailService: MailService,
   ) {}
+
+  getGoogleClientId(): string | null {
+    return this.googleAuthService.getClientId();
+  }
 
   async detail(id: string): Promise<Utilisateur> {
     const utilisateur = await this.repository.findOneBy({ id_utilisateur: id });
@@ -88,6 +98,59 @@ export class SecurityService {
       throw new SignupException();
     }
 
+    void this.mailService.sendBienvenue(utilisateur);
+    return this.tokenService.getTokens(utilisateur);
+  }
+
+  async signInWithGoogle(payload: GoogleSignInDto) {
+    const profile = await this.googleAuthService.verifyIdToken(
+      payload.credential,
+    );
+
+    let utilisateur = await this.repository.findOneBy({
+      google_id: profile.googleId,
+    });
+
+    if (utilisateur) {
+      if (!utilisateur.actif) {
+        throw new AccountDisabledException();
+      }
+      return this.tokenService.getTokens(utilisateur);
+    }
+
+    utilisateur = await this.repository.findOneBy({ email: profile.email });
+
+    if (utilisateur) {
+      if (!utilisateur.actif) {
+        throw new AccountDisabledException();
+      }
+      if (utilisateur.google_id && utilisateur.google_id !== profile.googleId) {
+        throw new GoogleAccountConflictException();
+      }
+      utilisateur.google_id = profile.googleId;
+      try {
+        utilisateur = await this.repository.save(utilisateur);
+      } catch {
+        throw new GoogleAccountConflictException();
+      }
+      return this.tokenService.getTokens(utilisateur);
+    }
+
+    try {
+      utilisateur = await this.repository.save(
+        this.repository.create({
+          nom: profile.nom,
+          prenom: profile.prenom,
+          email: profile.email,
+          mot_de_passe_hash: null,
+          google_id: profile.googleId,
+        }),
+      );
+    } catch {
+      throw new SignupException();
+    }
+
+    void this.mailService.sendBienvenue(utilisateur);
     return this.tokenService.getTokens(utilisateur);
   }
 

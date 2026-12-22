@@ -9,11 +9,21 @@ import { AppRoutes } from '@shared/routes/enum';
 import { AuthService } from '../../service/auth.service';
 import { SignInDto } from '../../data/dto/signin.dto';
 import { SignInForm } from '../../data/form/signin.form';
+import {
+  GoogleSignInButtonComponent,
+  getGoogleAuthErrorMessage,
+} from '../../component/google-sign-in-button/google-sign-in-button';
 
 @Component({
   selector: 'app-sign-in-page',
   standalone: true,
-  imports: [FloatingLabelInputComponent, ReactiveFormsModule, LabelWithParamComponent, RouterLink],
+  imports: [
+    FloatingLabelInputComponent,
+    ReactiveFormsModule,
+    LabelWithParamComponent,
+    RouterLink,
+    GoogleSignInButtonComponent,
+  ],
   templateUrl: './sign-in-page.html',
   styleUrl: '../auth-page.scss'
 })
@@ -25,8 +35,7 @@ export class SignInPageComponent {
   errors: WritableSignal<FormError[]> = signal([]);
   submitted: WritableSignal<boolean> = signal(false);
   loading: WritableSignal<boolean> = signal(false);
-  loginFailed: WritableSignal<boolean> = signal(false);
-  // On n'affiche que les erreurs des champs déjà modifiés (ou toutes après un essai d'envoi)
+  loginFailed: WritableSignal<string> = signal('');
   visibleErrors = computed(() =>
     this.errors().filter((e) => this.submitted() || this.get(e.control).dirty));
 
@@ -45,7 +54,7 @@ export class SignInPageComponent {
       this.errors.set(getFormValidationErrors(this.formGroup));
       return;
     }
-    this.loginFailed.set(false);
+    this.loginFailed.set('');
     this.loading.set(true);
     const value = this.formGroup.getRawValue();
     const payload: SignInDto = {
@@ -55,9 +64,22 @@ export class SignInPageComponent {
     this.authService.signIn(payload).subscribe((res) => {
       this.loading.set(false);
       if (res.result) {
-        this.router.navigate([AppRoutes.AUTHENTICATED]);
+        this.router.navigate([AppRoutes.HOME]);
       } else {
-        this.loginFailed.set(true);
+        this.loginFailed.set('Adresse e-mail ou mot de passe incorrect');
+      }
+    });
+  }
+
+  onGoogleCredential(credential: string): void {
+    this.loginFailed.set('');
+    this.loading.set(true);
+    this.authService.signInWithGoogle(credential).subscribe((res) => {
+      this.loading.set(false);
+      if (res.result) {
+        this.router.navigate([AppRoutes.HOME]);
+      } else {
+        this.loginFailed.set(getGoogleAuthErrorMessage(res));
       }
     });
   }

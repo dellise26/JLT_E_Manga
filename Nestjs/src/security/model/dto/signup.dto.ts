@@ -1,9 +1,11 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  Equals,
   IsEmail,
   IsNotEmpty,
   IsOptional,
   IsString,
+  Matches,
   MaxLength,
   MinLength,
 } from 'class-validator';
@@ -29,8 +31,13 @@ export class SignUpDto {
   @ApiProperty({ minLength: 8 })
   @IsString()
   @MinLength(8)
-  @MaxLength(72) // limite de bcrypt
+  @MaxLength(72)
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d)/)
   password: string;
+
+  @ApiProperty()
+  @Equals(true)
+  conditions: boolean;
 
   @ApiPropertyOptional()
   @IsOptional()

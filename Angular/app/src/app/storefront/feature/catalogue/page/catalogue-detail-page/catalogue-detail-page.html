@@ -3,54 +3,67 @@
     <a [routerLink]="routes.CATALOGUE"><span aria-hidden="true">←</span> Retour au catalogue</a>
   </nav>
 
-  @if (product(); as item) {
+  @if (article(); as item) {
     <article class="product-detail">
       <div class="product-visual">
-        <img [src]="'/assets/storefront/' + item.image" [alt]="item.name">
+        <img [src]="'/assets/storefront/' + (item.image ?? 'placeholder.svg')" [alt]="item.titre">
       </div>
 
       <div class="product-content">
-        <h1>{{ item.name }}</h1>
-        @if (item.author) {
-          <p class="product-author">{{ item.author }}</p>
-        }
-        <p class="product-price">{{ price.format(item.price) }} <span>TTC</span></p>
-        <p class="product-availability" [class.sold-out]="!item.inStock">
-          {{ item.inStock ? 'En stock' : 'En rupture' }}
+        <h1>{{ item.titre }}</h1>
+        <p class="product-author">{{ item.nomCategorie }}</p>
+        <p class="product-price">
+          {{ (item.prixPromotionnel ?? item.prix) | number:'1.2-2' }} € <span>TTC</span>
+          @if (item.prixPromotionnel) {
+            <s class="old-price">{{ item.prix | number:'1.2-2' }} €</s>
+          }
+        </p>
+        <p class="product-availability" [class.sold-out]="item.disponibilite === 'rupture'">
+          @switch (item.disponibilite) {
+            @case ('rupture') { Rupture de stock }
+            @case ('stock_faible') { Plus que {{ item.stock }} exemplaires }
+            @case ('precommande') { Sortie le {{ sortie() }} }
+            @default { En stock }
+          }
         </p>
 
         <div class="product-actions">
           <div class="quantity" role="group" aria-labelledby="quantity-label">
             <span id="quantity-label">Quantité</span>
             <div class="quantity-stepper">
-              <button type="button" aria-label="Diminuer la quantité" [disabled]="!item.inStock || quantity() <= 1"
+              <button type="button" aria-label="Diminuer la quantité" [disabled]="item.stock === 0 || quantity() <= 1"
                 (click)="changeQuantity(-1)">−</button>
               <output aria-labelledby="quantity-label">{{ quantity() }}</output>
-              <button type="button" aria-label="Augmenter la quantité" [disabled]="!item.inStock"
+              <button type="button" aria-label="Augmenter la quantité" [disabled]="quantity() >= item.stock"
                 (click)="changeQuantity(1)">+</button>
             </div>
           </div>
-          <button type="button" class="add-to-cart" disabled>Ajouter au panier</button>
+          @if (added()) {
+            <a class="add-to-cart" [routerLink]="routes.PANIER">Voir mon panier</a>
+          } @else {
+            <button type="button" class="add-to-cart" [disabled]="item.stock === 0" (click)="add()">
+              {{ item.disponibilite === 'precommande' ? 'Précommander' : 'Ajouter au panier' }}
+            </button>
+          }
         </div>
 
-        <section class="description" aria-labelledby="description-heading">
-          <h2 id="description-heading">Description</h2>
-          <p>{{ item.description }}</p>
-        </section>
+        @if (message()) {
+          <p class="cart-message">{{ message() }}</p>
+        }
+
+        @if (item.description) {
+          <section class="description" aria-labelledby="description-heading">
+            <h2 id="description-heading">Description</h2>
+            <p>{{ item.description }}</p>
+          </section>
+        }
 
         <section aria-labelledby="product-information">
           <h2 id="product-information">Informations</h2>
           <dl>
-            @if (item.publisher) {
-              <div><dt>Éditeur</dt><dd>{{ item.publisher }}</dd></div>
-            }
-            @if (item.volume !== undefined) {
-              <div><dt>Tome</dt><dd>{{ item.volume }}</dd></div>
-            }
+            <div><dt>Catégorie</dt><dd>{{ item.nomCategorie }}</dd></div>
             @if (item.isbn) {
               <div><dt>ISBN</dt><dd>{{ item.isbn }}</dd></div>
-            } @else {
-              <div><dt>Catégorie</dt><dd>{{ item.category }}</dd></div>
             }
           </dl>
         </section>

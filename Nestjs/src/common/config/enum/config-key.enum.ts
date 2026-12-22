@@ -12,8 +12,13 @@ export enum ConfigKey {
   JWT_REFRESH_TOKEN_EXPIRE_IN = 'JWT_REFRESH_TOKEN_EXPIRE_IN',
   APP_PORT = 'APP_PORT',
   APP_BASE_URL = 'APP_BASE_URL',
+  GOOGLE_CLIENT_ID = 'GOOGLE_CLIENT_ID',
+  MAIL_HOST = 'MAIL_HOST',
+  MAIL_PORT = 'MAIL_PORT',
+  MAIL_USER = 'MAIL_USER',
+  MAIL_PASSWORD = 'MAIL_PASSWORD',
 }
 
-export const configMinimalKeys: ConfigKey[] = Object.keys(
-  ConfigKey,
-) as ConfigKey[];
+export const configMinimalKeys: ConfigKey[] = (
+  Object.keys(ConfigKey) as ConfigKey[]
+).filter((key) => key !== ConfigKey.GOOGLE_CLIENT_ID && !key.startsWith('MAIL_'));

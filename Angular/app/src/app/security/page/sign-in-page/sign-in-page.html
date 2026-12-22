@@ -26,13 +26,18 @@
         }
 
         @if (loginFailed()) {
-          <p class="auth-error" role="alert">Adresse e-mail ou mot de passe incorrect</p>
+          <p class="auth-error" role="alert">{{ loginFailed() }}</p>
         }
 
         <button type="submit" class="primary" [disabled]="loading()">
           {{ loading() ? 'Connexion…' : 'Se connecter' }} <span aria-hidden="true">→</span>
         </button>
       </form>
+
+      <app-google-sign-in-button
+        text="signin_with"
+        (credentialReceived)="onGoogleCredential($event)"
+      ></app-google-sign-in-button>
 
       <p class="switch">Pas encore de compte ? <a routerLink="/account/signup">Créer un compte</a></p>
     </section>

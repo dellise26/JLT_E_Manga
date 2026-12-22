@@ -13,7 +13,7 @@
         </div>
         <app-floating-label-input [label]="'Adresse e-mail'" [control]="get('email')" [type]="'email'"
                                   [autocomplete]="'email'"></app-floating-label-input>
-        <app-floating-label-input [label]="'Mot de passe (8 caractères min.)'" [control]="get('password')"
+        <app-floating-label-input [label]="'Mot de passe (8 caractères min., une lettre et un chiffre)'" [control]="get('password')"
                                   [type]="'password'" [autocomplete]="'new-password'"></app-floating-label-input>
         <app-floating-label-input [label]="'Confirmer le mot de passe'" [control]="get('confirmPassword')"
                                   [type]="'password'" [autocomplete]="'new-password'"></app-floating-label-input>
@@ -29,6 +29,12 @@
                                       [autocomplete]="'address-level2'"></app-floating-label-input>
           </div>
         </fieldset>
+
+        <label class="conditions">
+          <input type="checkbox" formControlName="conditions">
+          <span>J’accepte les <a [routerLink]="routes.CGV" target="_blank">conditions générales de vente</a> et la
+            <a [routerLink]="routes.CONFIDENTIALITE" target="_blank">politique de confidentialité</a>.</span>
+        </label>
 
         @if (visibleErrors().length > 0) {
           <div class="form-errors" role="alert">
@@ -53,6 +59,11 @@
           {{ loading() ? 'Création…' : 'Créer mon compte' }} <span aria-hidden="true">→</span>
         </button>
       </form>
+
+      <app-google-sign-in-button
+        text="signup_with"
+        (credentialReceived)="onGoogleCredential($event)"
+      ></app-google-sign-in-button>
 
       <p class="switch">Déjà un compte ? <a routerLink="/account">Se connecter</a></p>
     </section>

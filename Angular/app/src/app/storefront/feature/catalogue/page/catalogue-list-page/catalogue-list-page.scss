@@ -109,6 +109,19 @@ input:focus-visible, select:focus-visible, button:focus-visible {
   font-size: .9rem;
 }
 
+.price-filter, .price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-filter input {
+  width: 84px;
+  min-height: 42px;
+  padding-inline: 8px;
+  font-size: .9rem;
+}
+
 .filter-toggle {
   display: none;
 }
@@ -224,7 +237,17 @@ input:focus-visible, select:focus-visible, button:focus-visible {
     align-items: center;
   }
 
+  .price-filter {
+    display: contents;
+  }
+
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.old-price {
+  margin-left: 6px;
+  color: #564d4d;
+  font-weight: 400;
 }

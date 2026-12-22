@@ -1,0 +1,42 @@
+<main class="page-width">
+  <header class="intro">
+    <div>
+      <h1>À paraître</h1>
+      <p>Les prochaines sorties, mois par mois. Toutes sont disponibles en précommande.</p>
+    </div>
+    <div class="type-filter" role="group" aria-label="Type d’article">
+      <button type="button" [attr.aria-pressed]="!type()" (click)="type.set('')">Tout</button>
+      <button type="button" [attr.aria-pressed]="type() === 'livre'" (click)="type.set('livre')">Mangas</button>
+      <button type="button" [attr.aria-pressed]="type() === 'goodie'" (click)="type.set('goodie')">Goodies</button>
+    </div>
+  </header>
+
+  @for (groupe of mois(); track groupe.titre) {
+    <section class="mois" [attr.aria-label]="groupe.titre">
+      <h2>{{ groupe.titre }} <span>{{ groupe.articles.length }} {{ groupe.articles.length > 1 ? 'sorties' : 'sortie' }}</span></h2>
+      <ul class="grille">
+        @for (article of groupe.articles; track article.idArticle) {
+          <li>
+            <a class="carte" [routerLink]="[routes.CATALOGUE, article.idArticle]">
+              <span class="jour">
+                <b>{{ date(article, { day: '2-digit' }) }}</b>
+                <small>{{ date(article, { month: 'short' }) }}</small>
+              </span>
+              <img [src]="'/assets/storefront/' + (article.image ?? 'placeholder.svg')" alt="" loading="lazy">
+              <div class="infos">
+                <h3>{{ article.titre }}</h3>
+                <p class="sortie">Sortie le {{ date(article, { day: 'numeric', month: 'long', year: 'numeric' }) }}</p>
+                <p class="bas">
+                  <span class="prix">{{ (article.prixPromotionnel ?? article.prix) | number:'1.2-2' }} €</span>
+                  <span class="badge">Précommande</span>
+                </p>
+              </div>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    <p class="vide">Aucune sortie annoncée pour le moment.</p>
+  }
+</main>

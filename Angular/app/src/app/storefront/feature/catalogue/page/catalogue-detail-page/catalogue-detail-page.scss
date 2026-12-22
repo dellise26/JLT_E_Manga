@@ -179,6 +179,21 @@ p {
   font: inherit;
   font-size: 1.1rem;
   font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.add-to-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-to-cart:disabled {
+  background: var(--surface-border);
+  color: #4a4340;
+  cursor: not-allowed;
 }
 
 .description {
@@ -238,4 +253,15 @@ button:focus-visible {
     width: min(100%, 400px);
     justify-self: center;
   }
+}
+
+.old-price {
+  margin-left: 10px;
+  font-size: .55em;
+  font-weight: 400;
+}
+
+.cart-message {
+  margin-top: 14px;
+  font-weight: 650;
 }

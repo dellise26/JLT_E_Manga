@@ -12,13 +12,20 @@ import { AddTokenHeaderFn, HttpInterceptorHandlerFn, HttpInterceptorCommonErrorH
 import { AppNode } from '@shared/routes/enum';
 
 const baseURL: string = environment.apiURL;
-const publicRoute: string[] = [`${baseURL}`, `${baseURL}account/signin`, `${baseURL}account/admin-signin`,
-  `${baseURL}account/signup`, `${baseURL}account/refresh`];
+const publicRoute: string[] = [
+  `${baseURL}`,
+  `${baseURL}account/signin`,
+  `${baseURL}account/admin-signin`,
+  `${baseURL}account/signup`,
+  `${baseURL}account/google`,
+  `${baseURL}account/google/config`,
+  `${baseURL}account/refresh`
+];
 
 // Main function of httpInterceptor
 export const HttpInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next: HttpHandlerFn) => {
   // if route is public
-  if (!req.url.startsWith(baseURL) || publicRoute.includes(req.url)) {
+  if (!req.url.startsWith(baseURL) || publicRoute.includes(req.url) || req.url.startsWith(`${baseURL}article/`)) {
     return next(req);
   }
   // if route is not public

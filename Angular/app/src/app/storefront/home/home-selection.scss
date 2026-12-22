@@ -20,15 +20,41 @@
   content: '';
 }
 
-.shelf h2 {
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 16px;
+}
+
+.shelf-head a {
+  color: var(--accent);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.shelf-head a:hover {
+  text-decoration: underline;
+}
+
+.release {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
 }
 
 .shelf-track {
   --shelf-gap: clamp(10px, 1.5vw, 20px);
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 3 * var(--shelf-gap)) / 4);
+  grid-auto-columns: calc((100% - 5 * var(--shelf-gap)) / 6);
   gap: var(--shelf-gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -46,10 +72,11 @@
 }
 
 .shelf-card {
+  position: relative;
   display: flex;
   height: 100%;
   flex-direction: column;
-  padding: clamp(10px, 1.25vw, 16px);
+  padding: 8px;
   border: 1px solid var(--surface-border);
   border-radius: 10px;
   background: var(--surface);
@@ -68,8 +95,7 @@
 .shelf-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  max-height: 280px;
+  aspect-ratio: 2 / 3;
   object-fit: contain;
 }
 
@@ -78,8 +104,8 @@
   flex: 1;
   flex-direction: column;
   gap: 6px;
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px solid var(--surface-border);
 }
 
@@ -90,6 +116,12 @@
   overflow-wrap: anywhere;
 }
 
+.product-copy s {
+  margin-left: 6px;
+  color: #564d4d;
+  font-weight: 400;
+}
+
 .product-copy p {
   margin-top: auto;
   color: var(--accent-hover);
@@ -98,7 +130,7 @@
 
 @media (max-width: 900px) {
   .shelf-track {
-    grid-auto-columns: calc((100% - 2 * var(--shelf-gap)) / 3);
+    grid-auto-columns: calc((100% - 3 * var(--shelf-gap)) / 4);
   }
 }
 

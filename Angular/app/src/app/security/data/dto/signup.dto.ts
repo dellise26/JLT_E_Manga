@@ -3,6 +3,7 @@ export interface SignUpDto {
   prenom: string;
   email: string;
   password: string;
+  conditions: boolean;
   adresse?: string;
   code_postal?: string;
   ville?: string;

@@ -13,6 +13,7 @@
 
     <div class="user-area">
       @if (isLoggedIn()) {
+        <a class="account" [routerLink]="routes.PANIER">Panier ({{ panier().nombreArticles }})</a>
         <a class="account" [routerLink]="routes.AUTHENTICATED" [attr.aria-label]="'Mon compte (' + displayName() + ')'">
           <span class="avatar" aria-hidden="true">{{ initial() }}</span>
           <span class="account-name">{{ displayName() }}</span>

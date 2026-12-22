@@ -13,7 +13,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { ArticleType } from './article-catalogue.dto';
+import { ArticleType } from '../../enum';
 
 export class SaveArticleDto {
   @ApiProperty({ format: 'uuid' })
