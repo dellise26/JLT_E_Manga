@@ -1,16 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-
-export enum ArticleType {
-  Livre = 'livre',
-  Goodie = 'goodie',
-}
-
-export enum ArticleDisponibilite {
-  EnStock = 'en_stock',
-  StockFaible = 'stock_faible',
-  Rupture = 'rupture',
-  Precommande = 'precommande',
-}
+import { ArticleDisponibilite, ArticleType } from '../../enum';
 
 export class ArticleCatalogueDto {
   @ApiProperty({ format: 'uuid' })
@@ -18,6 +7,9 @@ export class ArticleCatalogueDto {
 
   @ApiProperty({ format: 'uuid' })
   idCategorie: string;
+
+  @ApiProperty()
+  nomCategorie: string;
 
   @ApiProperty()
   titre: string;
@@ -42,6 +34,9 @@ export class ArticleCatalogueDto {
 
   @ApiProperty({ type: String, format: 'date', nullable: true })
   dateSortie: string | null;
+
+  @ApiProperty()
+  stock: number;
 
   @ApiProperty({ enum: ArticleDisponibilite })
   disponibilite: ArticleDisponibilite;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#e4ddd2"/>
+  <rect x="12" y="12" width="376" height="576" fill="none" stroke="#9b8f7e" stroke-width="6" stroke-dasharray="24 14"/>
+  <path d="M150 250h100v80H150z M165 300l25-25 20 20 15-12 25 25" fill="none" stroke="#7a6e5e" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="225" cy="270" r="9" fill="#7a6e5e"/>
+  <text x="200" y="380" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#5c5245" text-anchor="middle">Image</text>
+  <text x="200" y="420" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#5c5245" text-anchor="middle">à venir</text>
+</svg>

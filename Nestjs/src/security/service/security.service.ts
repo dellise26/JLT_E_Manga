@@ -13,6 +13,7 @@ import {
 } from '../model';
 import { TokenService } from '../jwt/token.service';
 import { GoogleAuthService } from './google-auth.service';
+import { MailService } from '../../mail/mail.service';
 import {
   AccountDisabledException,
   CredentialDeleteException,
@@ -24,7 +25,6 @@ import {
 } from '../security.exception';
 import { encryptPassword, comparePassword } from '../utils/password.decoder';
 
-// Même règle que la contrainte CHECK de la table : e-mail sans espaces et en minuscules.
 const normalizeEmail = (email: string): string => email.trim().toLowerCase();
 
 const emptyToNull = (value?: string): string | null => {
@@ -39,6 +39,7 @@ export class SecurityService {
     private readonly repository: Repository<Utilisateur>,
     private readonly tokenService: TokenService,
     private readonly googleAuthService: GoogleAuthService,
+    private readonly mailService: MailService,
   ) {}
 
   getGoogleClientId(): string | null {
@@ -97,6 +98,7 @@ export class SecurityService {
       throw new SignupException();
     }
 
+    void this.mailService.sendBienvenue(utilisateur);
     return this.tokenService.getTokens(utilisateur);
   }
 
@@ -148,6 +150,7 @@ export class SecurityService {
       throw new SignupException();
     }
 
+    void this.mailService.sendBienvenue(utilisateur);
     return this.tokenService.getTokens(utilisateur);
   }
 

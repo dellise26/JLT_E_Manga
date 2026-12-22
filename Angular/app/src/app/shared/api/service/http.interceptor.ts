@@ -25,7 +25,7 @@ const publicRoute: string[] = [
 // Main function of httpInterceptor
 export const HttpInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next: HttpHandlerFn) => {
   // if route is public
-  if (!req.url.startsWith(baseURL) || publicRoute.includes(req.url)) {
+  if (!req.url.startsWith(baseURL) || publicRoute.includes(req.url) || req.url.startsWith(`${baseURL}article/`)) {
     return next(req);
   }
   // if route is not public

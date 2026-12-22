@@ -23,7 +23,6 @@ import {
   getGoogleAuthErrorMessage,
 } from '../../component/google-sign-in-button/google-sign-in-button';
 
-// Le champ de confirmation doit être identique au champ "password" du même formulaire
 const matchPasswordValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const password = control.parent?.get('password')?.value;
   return control.value && control.value !== password ? { mismatch: true } : null;
@@ -45,20 +44,18 @@ const matchPasswordValidator: ValidatorFn = (control: AbstractControl): Validati
 export class SignUpPageComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  routes = AppRoutes;
 
   formGroup!: FormGroup<SignUpForm>;
   errors: WritableSignal<FormError[]> = signal([]);
   submitted: WritableSignal<boolean> = signal(false);
   loading: WritableSignal<boolean> = signal(false);
-  // Message d'erreur renvoyé après l'appel API ('' = pas d'erreur)
   signUpFailed: WritableSignal<string> = signal('');
-  // On n'affiche que les erreurs des champs déjà modifiés (ou toutes après un essai d'envoi)
   visibleErrors = computed(() =>
     this.errors().filter((e) => this.submitted() || this.get(e.control).dirty));
 
   constructor() {
     this.initFormGroup();
-    // Si le mot de passe change, on revérifie la confirmation
     this.get('password').valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe(() => this.get('confirmPassword').updateValueAndValidity({ emitEvent: false }));
@@ -83,6 +80,7 @@ export class SignUpPageComponent {
       prenom: value.prenom.trim(),
       email: value.email.trim().toLowerCase(),
       password: value.password,
+      conditions: value.conditions,
       adresse: value.adresse.trim() || undefined,
       code_postal: value.code_postal.trim() || undefined,
       ville: value.ville.trim() || undefined
@@ -90,7 +88,7 @@ export class SignUpPageComponent {
     this.authService.signUp(payload).subscribe((res) => {
       this.loading.set(false);
       if (res.result) {
-        this.router.navigate([AppRoutes.AUTHENTICATED]);
+        this.router.navigate([AppRoutes.HOME]);
       } else if (res.code === 'USER_ALREADY_EXIST') {
         this.signUpFailed.set('Cette adresse e-mail est déjà utilisée');
       } else if (res.paramError) {
@@ -107,7 +105,7 @@ export class SignUpPageComponent {
     this.authService.signInWithGoogle(credential).subscribe((res) => {
       this.loading.set(false);
       if (res.result) {
-        this.router.navigate([AppRoutes.AUTHENTICATED]);
+        this.router.navigate([AppRoutes.HOME]);
       } else {
         this.signUpFailed.set(getGoogleAuthErrorMessage(res));
       }
@@ -119,8 +117,9 @@ export class SignUpPageComponent {
       nom: new FormControl<string>('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(100)] }),
       prenom: new FormControl<string>('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(100)] }),
       email: new FormControl<string>('', { nonNullable: true, validators: [Validators.required, Validators.email, Validators.maxLength(255)] }),
-      password: new FormControl<string>('', { nonNullable: true, validators: [Validators.required, Validators.minLength(8), Validators.maxLength(72)] }),
+      password: new FormControl<string>('', { nonNullable: true, validators: [Validators.required, Validators.minLength(8), Validators.maxLength(72), Validators.pattern(/^(?=.*[A-Za-z])(?=.*\d)/)] }),
       confirmPassword: new FormControl<string>('', { nonNullable: true, validators: [Validators.required, matchPasswordValidator] }),
+      conditions: new FormControl<boolean>(false, { nonNullable: true, validators: [Validators.requiredTrue] }),
       adresse: new FormControl<string>('', { nonNullable: true, validators: [Validators.maxLength(255)] }),
       code_postal: new FormControl<string>('', { nonNullable: true, validators: [Validators.maxLength(20)] }),
       ville: new FormControl<string>('', { nonNullable: true, validators: [Validators.maxLength(100)] })

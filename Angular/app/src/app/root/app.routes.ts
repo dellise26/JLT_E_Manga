@@ -14,10 +14,13 @@ export const routes: Routes = [
     loadChildren: () => import('../storefront/feature/catalogue/catalogue.routes').then(r => r.catalogueRoutes),
   },
   {
+    path: AppNode.PANIER,
+    canActivate: [DashboardGuard(AppNode.PUBLIC)],
+    loadChildren: () => import('../storefront/feature/panier/panier.routes').then(r => r.panierRoutes),
+  },
+  {
     path: AppNode.A_PARAITRE,
-    title: 'À paraître',
-    data: { page: 'upcoming' },
-    loadComponent: () => import('../storefront/information/information').then(m => m.StorefrontInformationComponent),
+    loadChildren: () => import('../storefront/feature/a-paraitre/a-paraitre.routes').then(r => r.aParaitreRoutes),
   },
   {
     path: AppNode.COFFRETS,
@@ -34,8 +37,20 @@ export const routes: Routes = [
   {
     path: AppNode.CGV,
     title: 'Conditions générales de vente',
-    data: { page: 'terms' },
-    loadComponent: () => import('../storefront/information/information').then(m => m.StorefrontInformationComponent),
+    data: { page: 'cgv' },
+    loadComponent: () => import('../storefront/feature/legal/page/legal-page/legal-page').then(c => c.LegalPageComponent),
+  },
+  {
+    path: AppNode.CONFIDENTIALITE,
+    title: 'Politique de confidentialité',
+    data: { page: 'confidentialite' },
+    loadComponent: () => import('../storefront/feature/legal/page/legal-page/legal-page').then(c => c.LegalPageComponent),
+  },
+  {
+    path: AppNode.MENTIONS_LEGALES,
+    title: 'Mentions légales',
+    data: { page: 'mentions-legales' },
+    loadComponent: () => import('../storefront/feature/legal/page/legal-page/legal-page').then(c => c.LegalPageComponent),
   },
   {
     path: AppNode.PUBLIC,

@@ -1,13 +1,11 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-type InformationPage = 'upcoming' | 'gifts' | 'contact' | 'terms';
+type InformationPage = 'gifts' | 'contact';
 
 const titles: Record<InformationPage, string> = {
-  upcoming: 'À paraître',
   gifts: 'Coffrets',
   contact: 'Contact',
-  terms: 'Conditions générales de vente',
 };
 
 @Component({

@@ -40,7 +40,7 @@ export class DashboardHomePageComponent {
     currentPassword: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
     newPassword: new FormControl<string>('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(8), Validators.maxLength(72)]
+      validators: [Validators.required, Validators.minLength(8), Validators.maxLength(72), Validators.pattern(/^(?=.*[A-Za-z])(?=.*\d)/)]
     }),
     confirmNewPassword: new FormControl<string>('', {
       nonNullable: true,

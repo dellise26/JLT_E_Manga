@@ -1,5 +1,5 @@
-import {Exclude} from 'class-transformer';
-import {CreateDateColumn} from 'typeorm';
+import { Exclude } from 'class-transformer';
+import { CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
 export abstract class BaseEntity {
   @Exclude({ toPlainOnly: true })
@@ -7,6 +7,6 @@ export abstract class BaseEntity {
   created: Date;
 
   @Exclude({ toPlainOnly: true })
-  @CreateDateColumn()
+  @UpdateDateColumn()
   updated: Date;
 }

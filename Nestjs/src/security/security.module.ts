@@ -8,9 +8,11 @@ import { GoogleAuthService } from './service/google-auth.service';
 import { SecurityController } from './security.controller';
 import { configManager } from '@common/config';
 import { ConfigKey } from '@common/config/enum';
+import { MailModule } from '../mail/mail.module';
 
 @Module({
   imports: [
+    MailModule,
     JwtModule.register({
       global: true,
       secret: configManager.getValue(ConfigKey.JWT_TOKEN_SECRET),

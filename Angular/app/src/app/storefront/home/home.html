@@ -3,14 +3,14 @@
     <div class="hero-slides">
       @for (item of featured; track item.title; let index = $index) {
         <div class="hero-slide" [class.is-active]="index === slideIndex()" [inert]="index !== slideIndex()">
-          <a class="hero-copy" [routerLink]="item.link">
+          <a class="hero-copy" [routerLink]="routes.CATALOGUE">
             <h1>{{ item.title }}</h1>
             <p>{{ item.description }}</p>
           </a>
-          <div class="hero-art" [class.paired]="item.products.length > 1">
-            @for (product of item.products; track product.id) {
-              <a [routerLink]="[routes.CATALOGUE, product.id]">
-                <img [src]="'/assets/storefront/' + product.image" [alt]="product.name"
+          <div class="hero-art" [class.paired]="item.images.length > 1">
+            @for (image of item.images; track image) {
+              <a [routerLink]="routes.CATALOGUE">
+                <img [src]="'/assets/storefront/' + image" alt=""
                   [attr.fetchpriority]="index === 0 ? 'high' : null">
               </a>
             }
@@ -27,19 +27,32 @@
     </div>
   </section>
 
-  @for (shelf of shelves; track shelf.id) {
+  @for (shelf of shelves(); track shelf.id) {
     <section class="shelf" [class.arrivals-band]="shelf.id === 'derniers-arrivages'"
       [id]="shelf.id" [attr.aria-labelledby]="shelf.id + '-title'">
       <div class="page-width">
-        <h2 [id]="shelf.id + '-title'">{{ shelf.title }}</h2>
+        <div class="shelf-head">
+          <h2 [id]="shelf.id + '-title'">{{ shelf.title }}</h2>
+          @if (shelf.id === 'bientot-disponibles') {
+            <a [routerLink]="routes.A_PARAITRE">Voir tout <span aria-hidden="true">→</span></a>
+          }
+        </div>
         <ul class="shelf-track" tabindex="0" [attr.aria-labelledby]="shelf.id + '-title'">
-          @for (product of shelf.products; track product.id) {
+          @for (product of shelf.products; track product.idArticle) {
             <li>
-              <a class="shelf-card" [routerLink]="[routes.CATALOGUE, product.id]">
-                <img [src]="'/assets/storefront/' + product.image" alt="" loading="lazy">
+              <a class="shelf-card" [routerLink]="[routes.CATALOGUE, product.idArticle]">
+                @if (product.dateSortie && shelf.id === 'bientot-disponibles') {
+                  <span class="release">{{ jour(product.dateSortie) }}</span>
+                }
+                <img [src]="'/assets/storefront/' + (product.image ?? 'placeholder.svg')" alt="" loading="lazy">
                 <div class="product-copy">
-                  <h3>{{ product.name }}</h3>
-                  <p>{{ price.format(product.price) }}</p>
+                  <h3>{{ product.titre }}</h3>
+                  <p>
+                    {{ (product.prixPromotionnel ?? product.prix) | number:'1.2-2' }} €
+                    @if (product.prixPromotionnel) {
+                      <s>{{ product.prix | number:'1.2-2' }} €</s>
+                    }
+                  </p>
                 </div>
               </a>
             </li>
