@@ -1,7 +1,5 @@
 :host {
-  --ink: #19172a;
   display: block;
-  background-color: var(--paper);
   color: var(--ink);
 }
 
@@ -10,40 +8,36 @@
   margin-inline: auto;
 }
 
-a {
-  color: inherit;
-}
-
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
 h1, h2, h3, p {
   margin: 0;
 }
 
 h1, h2 {
   font-weight: 900;
-  letter-spacing: -.055em;
-  line-height: 1.05;
+  letter-spacing: -.05em;
+  line-height: 1.03;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 4.7vw, 4.65rem);
+  font-size: clamp(2.8rem, 6vw, 4.9rem);
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.2vw, 3.05rem);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
 }
 
-.gift-action {
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button {
   display: inline-flex;
   min-height: 48px;
   align-items: center;
-  justify-content: center;
-  padding-inline: 20px;
+  padding-inline: 22px;
+  border: 2px solid var(--accent);
   border-radius: 5px;
   background: var(--accent);
   color: var(--on-accent);
@@ -51,32 +45,30 @@ h2 {
   text-decoration: none;
 }
 
-.gift-action:hover {
-  background: var(--accent-hover);
+.button:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
-.gift-action:focus-visible {
-  outline-color: var(--accent);
+.button-outline {
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button-light {
+  border-color: var(--on-frame);
+  background: var(--on-frame);
+  color: var(--frame);
 }
 
 .hero {
-  position: relative;
   margin-block-start: clamp(16px, 2vw, 28px);
-  isolation: isolate;
+  padding: 32px clamp(28px, 5vw, 64px) 8px;
   overflow: hidden;
   border: 1px solid var(--surface-border);
   border-radius: 14px;
-  background: var(--surface);
-}
-
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: url('/assets/storefront/carousel-manga-panels.jpg') center / 100% 100% no-repeat;
-  filter: brightness(1.11);
-  pointer-events: none;
-  content: '';
+  background: url('/assets/storefront/carousel-manga-panels.jpg') center / 100% 100% border-box;
 }
 
 .hero-slides {
@@ -84,112 +76,129 @@ h2 {
 }
 
 .hero-slide {
+  display: grid;
   grid-area: 1 / 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 40px;
   opacity: 0;
   visibility: hidden;
   transform: translateX(16px);
-  transition: opacity 900ms ease, transform 900ms ease, visibility 0s 900ms;
-  pointer-events: none;
-  position: relative;
-  display: grid;
-  min-height: clamp(345px, 30vw, 420px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  padding: 38px clamp(36px, 5vw, 76px) 57px;
+  transition: opacity .7s, transform .7s, visibility .7s;
 }
 
 .hero-slide.is-active {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
-  transition-delay: 0s;
-  pointer-events: auto;
+  transform: none;
 }
 
-.hero-copy {
-  text-decoration: none;
+.hero-copy p {
+  max-width: 34ch;
+  margin-block: 16px 24px;
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 
-.hero-copy::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-}
-
-.hero-slide:hover h1, .hero-copy:focus-visible h1 {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: .055em;
-  text-underline-offset: .12em;
-}
-
-
-.hero-copy p, .gift-copy p {
-  max-width: 39ch;
-  margin-top: 12px;
-  line-height: 1.55;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .hero-art {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  height: clamp(200px, 23vw, 305px);
-  gap: clamp(12px, 2vw, 28px);
-  padding: clamp(10px, 1.3vw, 20px);
-}
-
-.hero-art a {
+  --cover: clamp(96px, 15.5vw, 206px);
   position: relative;
-  display: block;
-  width: min(100%, 240px);
-  height: 100%;
+  display: flex;
+  min-height: calc(var(--cover) * 1.94);
+  align-items: center;
+  justify-content: center;
 }
 
 .hero-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  position: relative;
+  width: var(--cover);
+  flex: none;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: 0 10px 22px rgb(25 23 42 / 28%);
 }
 
-.hero-art.paired a {
-  width: min(53%, 235px);
-  min-width: 0;
+.hero-art img[src$='.png'] {
+  aspect-ratio: 1;
+  box-shadow: none;
 }
 
-.hero-art.paired a:last-child {
-  width: min(39%, 172px);
-  height: 72%;
+.art-0 img {
+  margin-inline: calc(var(--cover) * -.09);
 }
-.hero-dots {
+
+.art-0 img:nth-child(1) {
+  transform: rotate(-8deg);
+}
+
+.art-0 img:nth-child(2) {
   z-index: 1;
+  width: calc(var(--cover) * 1.14);
+}
+
+.art-0 img:nth-child(3) {
+  transform: rotate(8deg);
+}
+
+.art-0 img:nth-child(4) {
   position: absolute;
-  bottom: 18px;
-  left: 50%;
+  z-index: 2;
+  right: 0;
+  bottom: calc(var(--cover) * -.12);
+  width: calc(var(--cover) * 1.08);
+}
+
+.art-1::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(84 38 50 / 62%) 0 0), url('/assets/storefront/jujutsu.jpg') center 42% / cover;
+  clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+  content: '';
+}
+
+.art-1 img {
+  width: calc(var(--cover) * 1.27);
+  transform: rotate(-4deg);
+}
+
+.art-2 img:first-child {
+  width: calc(var(--cover) * 1.17);
+  transform: rotate(-7deg);
+}
+
+.art-2 img:last-child {
+  width: calc(var(--cover) * 2.08);
+  margin: -5% -17% -5% -29%;
+}
+
+.hero-dots {
   display: flex;
-  gap: 5px;
-  transform: translateX(-50%);
+  justify-content: center;
 }
 
 .hero-dots button {
   display: grid;
-  width: 38px;
-  height: 38px;
-  padding: 0;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 0;
-  background: transparent;
+  background: none;
   cursor: pointer;
 }
 
 .hero-dots button::after {
-  width: 11px;
-  height: 11px;
-  border: 1px solid var(--ink);
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--ink);
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--surface);
   content: '';
 }
 
@@ -197,26 +206,9 @@ h2 {
   background: var(--accent);
 }
 
-.gift {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.gift-content {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 36px;
-  padding-block: clamp(26px, 4vw, 48px);
-}
 @media (max-width: 850px) {
   .page-width {
     width: calc(100% - 40px);
-  }
-
-  .hero-slide {
-    padding-inline: 30px;
   }
 }
 
@@ -225,26 +217,27 @@ h2 {
     width: calc(100% - 32px);
   }
 
-  .hero::before {
-    background-position: right center;
-    background-size: cover;
+  .hero {
+    padding: 28px 18px 6px;
+    background:
+      linear-gradient(162.6deg, #f9f1e9 54.4%, transparent 54.4%) border-box,
+      url('/assets/storefront/carousel-manga-panels.jpg') right bottom / auto 1000px border-box;
   }
 
   .hero-slide {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 24px 20px 58px;
+    align-content: space-between;
+    gap: 22px;
   }
 
   .hero-art {
-    height: 175px;
+    --cover: min(29vw, 130px);
+    min-height: calc(var(--cover) * 2.1);
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-slide {
-    transform: none;
     transition: none;
   }
 }

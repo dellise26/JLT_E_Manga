@@ -48,3 +48,32 @@ body {
 * {
   box-sizing: border-box;
 }
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(rgb(84 38 50 / 34%) 2px, transparent 2.4px) 0 0 / 13px 13px;
+  mask: radial-gradient(ellipse 34vw 46vh at 100% 24%, #000, transparent),
+    radial-gradient(ellipse 34vw 46vh at 0 100%, #000, transparent);
+  pointer-events: none;
+  content: '';
+}
+
+[data-kanji]::after {
+  display: inline-block;
+  margin-left: .7em;
+  padding: .3em .2em;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  font-size: .42em;
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1;
+  vertical-align: middle;
+  writing-mode: vertical-rl;
+  transform: rotate(6deg);
+  content: attr(data-kanji) / '';
+}
