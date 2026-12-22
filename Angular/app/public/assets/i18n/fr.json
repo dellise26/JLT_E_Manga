@@ -17,6 +17,8 @@
   "security-feature.sign-up-page.error.password-required": "Le mot de passe est requis",
   "security-feature.sign-up-page.error.password-minlength": "Le mot de passe doit contenir au moins 8 caractères",
   "security-feature.sign-up-page.error.password-maxlength": "Le mot de passe ne doit pas dépasser 72 caractères",
+  "security-feature.sign-up-page.error.password-pattern": "Le mot de passe doit contenir au moins une lettre et un chiffre",
+  "security-feature.sign-up-page.error.conditions-required": "Les conditions générales de vente et la politique de confidentialité doivent être acceptées",
   "security-feature.sign-up-page.error.confirmPassword-required": "La confirmation du mot de passe est requise",
   "security-feature.sign-up-page.error.confirmPassword-mismatch": "Les deux mots de passe ne correspondent pas",
   "security-feature.sign-up-page.error.adresse-maxlength": "L'adresse ne doit pas dépasser 255 caractères",

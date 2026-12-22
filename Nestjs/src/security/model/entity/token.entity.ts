@@ -1,10 +1,9 @@
-import { BeforeInsert, Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from 'typeorm';
-import { ulid } from 'ulid';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Utilisateur } from './utilisateur.entity';
 
-@Entity()
+@Entity('token')
 export class Token {
-    @PrimaryColumn('varchar', { length: 26 })
+    @PrimaryGeneratedColumn('uuid')
     token_id: string;
 
     @Column({ nullable: false })
@@ -14,13 +13,6 @@ export class Token {
     refreshToken: string;
 
     @OneToOne(() => Utilisateur, { eager: true, onDelete: 'CASCADE' })
-    @JoinColumn({ name: 'credential_id' })
+    @JoinColumn({ name: 'id_utilisateur' })
     utilisateur: Utilisateur;
-
-    @BeforeInsert()
-    generateId(): void {
-        if (!this.token_id) {
-            this.token_id = ulid();
-        }
-    }
 }

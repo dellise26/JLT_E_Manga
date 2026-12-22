@@ -31,19 +31,15 @@
   min-height: 44px;
 }
 
-.google-button-slot[hidden] {
-  display: none;
+.conditions {
+  margin: 10px 0 0;
+  color: #665c5b;
+  font-size: .82rem;
+  text-align: center;
 }
 
-.dev-hint {
-  padding: 10px 12px;
-  border: 1px dashed var(--surface-border);
-  border-radius: 6px;
-  background: var(--paper);
-  color: #564d4d;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  text-align: center;
+.conditions a {
+  color: inherit;
 }
 
 @media (max-width: 850px) {

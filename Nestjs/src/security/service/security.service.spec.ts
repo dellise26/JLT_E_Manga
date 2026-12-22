@@ -13,6 +13,7 @@ describe('SecurityService.signInWithGoogle', () => {
   };
   let tokenService: { getTokens: jest.Mock };
   let googleAuthService: { verifyIdToken: jest.Mock; getClientId: jest.Mock };
+  let mailService: { sendBienvenue: jest.Mock };
   let service: SecurityService;
 
   const googleProfile = {
@@ -37,10 +38,12 @@ describe('SecurityService.signInWithGoogle', () => {
       verifyIdToken: jest.fn().mockResolvedValue(googleProfile),
       getClientId: jest.fn().mockReturnValue('client-id'),
     };
+    mailService = { sendBienvenue: jest.fn() };
     service = new SecurityService(
       repository as any,
       tokenService as any,
       googleAuthService as any,
+      mailService as any,
     );
   });
 
@@ -58,6 +61,7 @@ describe('SecurityService.signInWithGoogle', () => {
     ).resolves.toEqual(tokens);
     expect(tokenService.getTokens).toHaveBeenCalledWith(existing);
     expect(repository.save).not.toHaveBeenCalled();
+    expect(mailService.sendBienvenue).not.toHaveBeenCalled();
   });
 
   it('rejects a disabled user found by google_id', async () => {
@@ -127,5 +131,6 @@ describe('SecurityService.signInWithGoogle', () => {
       google_id: 'google-123',
     });
     expect(repository.save).toHaveBeenCalled();
+    expect(mailService.sendBienvenue).toHaveBeenCalled();
   });
 });

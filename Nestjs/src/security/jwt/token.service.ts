@@ -46,7 +46,6 @@ export class TokenService {
             const id = this.jwtService.verify(payload.refresh, {
                 secret: configManager.getValue(ConfigKey.JWT_REFRESH_TOKEN_SECRET)
             }).sub;
-            // Le refresh token doit être celui de la session en cours (invalidé par logout)
             stored = await this.repository.findOne({
                 where: { refreshToken: payload.refresh, utilisateur: { id_utilisateur: id } },
             });

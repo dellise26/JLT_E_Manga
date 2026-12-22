@@ -90,7 +90,6 @@ export class AuthService {
 
   private handleSession(res: ApiResponse): void {
     if (res.result) {
-      // Nouvelle session : l'utilisateur précédent ne doit plus être affiché
       this.currentUser$.set(null);
       this.tokenService.setToken({ ...res.data, isEmpty: false });
     }

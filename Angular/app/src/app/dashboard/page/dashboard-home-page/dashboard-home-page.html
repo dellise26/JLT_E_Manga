@@ -100,7 +100,7 @@
               [autocomplete]="'current-password'"
             ></app-floating-label-input>
             <app-floating-label-input
-              [label]="'Nouveau mot de passe (8 caractères min.)'"
+              [label]="'Nouveau mot de passe (8 caractères min., une lettre et un chiffre)'"
               [control]="passwordForm.controls.newPassword"
               [type]="'password'"
               [autocomplete]="'new-password'"
@@ -122,6 +122,9 @@
                 }
                 @if (passwordForm.controls.newPassword.hasError('minlength')) {
                   <li>Le nouveau mot de passe doit contenir au moins 8 caractères.</li>
+                }
+                @if (passwordForm.controls.newPassword.hasError('pattern')) {
+                  <li>Le nouveau mot de passe doit contenir au moins une lettre et un chiffre.</li>
                 }
                 @if (passwordForm.controls.newPassword.hasError('maxlength')) {
                   <li>Le nouveau mot de passe ne doit pas dépasser 72 caractères.</li>

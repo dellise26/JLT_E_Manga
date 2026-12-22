@@ -90,6 +90,22 @@ form {
   font-weight: 550;
 }
 
+.conditions {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 6px 0 16px;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.conditions input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
 .form-errors, .auth-error {
   margin: 4px 0 16px;
   padding: 12px 14px;

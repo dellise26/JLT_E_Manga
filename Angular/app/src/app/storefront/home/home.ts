@@ -1,57 +1,56 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AppRoutes } from '@shared/routes/enum';
-
-import { cataloguePrice, dragonBall, jujutsu, luffy, naruto, onePiece } from '../feature/catalogue/model/catalogue-product';
-
-const SHELF_LIMIT = 10;
+import { CatalogueService } from '../feature/catalogue/service/catalogue.service';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, DecimalPipe],
   templateUrl: './home.html',
   styleUrls: ['./home.scss', './home-selection.scss'],
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
+  private readonly catalogueService = inject(CatalogueService);
   private readonly hero = viewChild.required<ElementRef<HTMLElement>>('hero');
 
   readonly featured = [
     {
       title: 'Mangas & goodies',
       description: 'Les séries à lire et les figurines à collectionner.',
-      link: [AppRoutes.CATALOGUE],
-      products: [onePiece, luffy],
+      images: ['onepiece.jpg', 'luffy.png'],
     },
     {
       title: 'Place aux exorcistes',
       description: 'Entre dans l’univers de Jujutsu Kaisen.',
-      link: [AppRoutes.CATALOGUE, jujutsu.id],
-      products: [jujutsu],
+      images: ['jujutsu.jpg'],
     },
     {
       title: 'Luffy quitte les pages',
       description: 'Le capitaine au chapeau de paille débarque en figurine.',
-      link: [AppRoutes.CATALOGUE, luffy.id],
-      products: [luffy],
+      images: ['luffy.png'],
     },
   ];
 
   readonly routes = AppRoutes;
-  readonly price = cataloguePrice;
-  readonly shelves = [
-    {
-      id: 'meilleures-ventes',
-      title: 'Meilleures ventes',
-      products: [onePiece, jujutsu, dragonBall, luffy, naruto].slice(0, SHELF_LIMIT),
-    },
-    {
-      id: 'derniers-arrivages',
-      title: 'Derniers arrivages',
-      products: [naruto, dragonBall, jujutsu, onePiece].slice(0, SHELF_LIMIT),
-    },
-  ];
+  readonly list = this.catalogueService.List$;
+  readonly aParaitre = this.catalogueService.AParaitre$;
+  readonly shelves = computed(() => [
+    { id: 'promotions', title: 'Promotions du mois', products: this.list().filter((a) => a.prixPromotionnel) },
+    { id: 'derniers-arrivages', title: 'Derniers livres arrivés', products: this.list().filter((a) => a.type === 'livre').slice(0, 8) },
+    { id: 'bientot-disponibles', title: 'Bientôt disponibles', products: this.aParaitre().slice(0, 4) },
+  ].filter((shelf) => shelf.products.length > 0));
   readonly slideIndex = signal(0);
+
+  jour(date: string | null): string {
+    return new Date(date + 'T00:00:00').toLocaleDateString('fr-BE', { day: '2-digit', month: 'short' });
+  }
+
+  ngOnInit(): void {
+    this.catalogueService.getAll({ tri: 'recent' }).subscribe();
+    this.catalogueService.getAParaitre().subscribe();
+  }
 
   constructor() {
     afterNextRender(() => {

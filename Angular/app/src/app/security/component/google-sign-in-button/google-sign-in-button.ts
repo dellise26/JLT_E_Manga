@@ -11,9 +11,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { environment } from '@env';
 import { ApiResponse } from '@shared/core/model/types';
+import { AppRoutes } from '@shared/routes/enum';
 import { AuthService } from '../../service/auth.service';
 
 interface GoogleCredentialResponse {
@@ -93,6 +94,7 @@ export function getGoogleAuthErrorMessage(res: ApiResponse): string {
 @Component({
   selector: 'app-google-sign-in-button',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './google-sign-in-button.html',
   styleUrl: './google-sign-in-button.scss',
 })
@@ -109,8 +111,8 @@ export class GoogleSignInButtonComponent {
   );
   readonly credentialReceived = output<string>();
 
+  readonly routes = AppRoutes;
   readonly ready = signal(false);
-  readonly missingClientIdInDev = signal(false);
   private destroyed = false;
 
   constructor() {
@@ -131,9 +133,6 @@ export class GoogleSignInButtonComponent {
     ).catch(() => null);
 
     if (!clientId || this.destroyed) {
-      if (!environment.production && !this.destroyed) {
-        this.missingClientIdInDev.set(true);
-      }
       return;
     }
 
@@ -149,7 +148,6 @@ export class GoogleSignInButtonComponent {
     }
 
     const container = this.buttonContainer().nativeElement;
-    // Mesurer l'hôte (toujours affiché) pour éviter un clientWidth de 0 avant le rendu de [hidden].
     const hostWidth = this.host.nativeElement.clientWidth || 360;
     const width = Math.max(200, Math.min(400, Math.floor(hostWidth)));
     this.ready.set(true);

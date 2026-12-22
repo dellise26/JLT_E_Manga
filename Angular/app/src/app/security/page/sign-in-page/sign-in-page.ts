@@ -36,7 +36,6 @@ export class SignInPageComponent {
   submitted: WritableSignal<boolean> = signal(false);
   loading: WritableSignal<boolean> = signal(false);
   loginFailed: WritableSignal<string> = signal('');
-  // On n'affiche que les erreurs des champs déjà modifiés (ou toutes après un essai d'envoi)
   visibleErrors = computed(() =>
     this.errors().filter((e) => this.submitted() || this.get(e.control).dirty));
 
@@ -65,7 +64,7 @@ export class SignInPageComponent {
     this.authService.signIn(payload).subscribe((res) => {
       this.loading.set(false);
       if (res.result) {
-        this.router.navigate([AppRoutes.AUTHENTICATED]);
+        this.router.navigate([AppRoutes.HOME]);
       } else {
         this.loginFailed.set('Adresse e-mail ou mot de passe incorrect');
       }
@@ -78,7 +77,7 @@ export class SignInPageComponent {
     this.authService.signInWithGoogle(credential).subscribe((res) => {
       this.loading.set(false);
       if (res.result) {
-        this.router.navigate([AppRoutes.AUTHENTICATED]);
+        this.router.navigate([AppRoutes.HOME]);
       } else {
         this.loginFailed.set(getGoogleAuthErrorMessage(res));
       }
